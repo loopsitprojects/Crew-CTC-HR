@@ -1031,7 +1031,7 @@
                 <div class="pt-1 text-slate-600 italic" x-text="'Reason: ' + reviewForm.reason"></div>
             </div>
 
-            <form :action="'/attendance/adjustments/' + reviewForm.id + '/review'" method="POST" class="space-y-3.5">
+            <form :action="'{{ url('/attendance/adjustments') }}/' + reviewForm.id + '/review'" method="POST" class="space-y-3.5">
                 @csrf
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Decision</label>

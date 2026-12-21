@@ -128,7 +128,7 @@
                 <button @click="activeModal = false" class="text-slate-400 hover:text-slate-600"><i class="ph ph-x"></i></button>
             </div>
 
-            <form :action="'/appraisal-change-requests/' + selectedRequest + '/action'" method="POST" class="space-y-4 text-xs font-bold">
+            <form :action="'{{ url('/appraisal-change-requests') }}/' + selectedRequest + '/action'" method="POST" class="space-y-4 text-xs font-bold">
                 @csrf
                 <input type="hidden" name="action" :value="actionType">
 

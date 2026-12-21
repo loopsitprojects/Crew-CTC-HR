@@ -295,7 +295,7 @@
                 <h3 class="text-base font-black text-slate-900 dark:text-white">Edit Allowance Type</h3>
             </div>
 
-            <form :action="'/settings/allowance-type/' + activeAllowance?.id" method="POST" class="space-y-3.5 text-xs font-bold text-slate-600 dark:text-slate-300" x-if="activeAllowance">
+            <form :action="'{{ url('/settings/allowance-type') }}/' + activeAllowance?.id" method="POST" class="space-y-3.5 text-xs font-bold text-slate-600 dark:text-slate-300" x-if="activeAllowance">
                 @csrf
                 @method('PUT')
                 <div>

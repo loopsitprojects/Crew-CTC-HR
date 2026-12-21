@@ -1147,7 +1147,7 @@
                 <button @click="showSignModal = false" class="text-slate-400 hover:text-slate-600"><i class="ph ph-x"></i></button>
             </div>
 
-            <form :action="signRole === 'signatory' ? '/appraisal-letters/' + selectedLetterToSign + '/sign' : '/appraisal-letters/' + selectedLetterToSign + '/acknowledge'" 
+            <form :action="signRole === 'signatory' ? '{{ url('/appraisal-letters') }}/' + selectedLetterToSign + '/sign' : '{{ url('/appraisal-letters') }}/' + selectedLetterToSign + '/acknowledge'" 
                   method="POST" 
                   onsubmit="document.getElementById('sigInput').value = document.getElementById('signaturePad').toDataURL();"
                   class="space-y-4 text-xs font-bold">

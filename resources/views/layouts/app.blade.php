@@ -764,7 +764,7 @@
                     },
                     async markAsRead(id, link) {
                         try {
-                            await fetch(`/notifications/${id}/read`, {
+                            await fetch(`{{ url('/notifications') }}/${id}/read`, {
                                 method: 'POST',
                                 headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' }
                             });
@@ -792,7 +792,7 @@
                     },
                     async clearNotification(id) {
                         try {
-                            await fetch(`/notifications/${id}`, {
+                            await fetch(`{{ url('/notifications') }}/${id}`, {
                                 method: 'DELETE',
                                 headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' }
                             });

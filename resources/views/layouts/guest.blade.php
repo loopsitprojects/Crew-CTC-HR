@@ -72,7 +72,7 @@
             <div class="w-full bg-white dark:bg-[#111927] border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-[0_4px_25px_-4px_rgba(15,23,42,0.08),0_2px_10px_-2px_rgba(15,23,42,0.04)] dark:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.6)] p-6 sm:p-8 transition-all">
                 <!-- Brand Logo Inside Card -->
                 <div class="text-center mb-6">
-                    <a href="/" class="inline-flex items-center justify-center group transition-transform duration-200 hover:scale-105">
+                    <a href="{{ url('/') }}" class="inline-flex items-center justify-center group transition-transform duration-200 hover:scale-105">
                         <!-- Dark Mode Logo -->
                         <img x-show="theme === 'dark'" 
                              src="{{ app_logo('dark') }}" 

@@ -162,7 +162,7 @@
 
 <script>
 function openEditDeptModal(dept) {
-    document.getElementById('editDeptForm').action = '/departments/' + dept.id;
+    document.getElementById('editDeptForm').action = '{{ url('/departments') }}/' + dept.id;
     document.getElementById('edit_dept_name').value = dept.name || '';
     document.getElementById('edit_dept_code').value = dept.code || '';
     document.getElementById('edit_dept_hod').value = dept.hod_name || '';

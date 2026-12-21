@@ -137,7 +137,7 @@
                 <h3 class="text-sm font-bold text-slate-900 dark:text-white">Edit Designation</h3>
                 <button type="button" @click="showEditModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer"><i class="ph ph-x text-lg"></i></button>
             </div>
-            <form method="POST" :action="'/designations/' + editId" class="space-y-4 text-xs font-semibold">
+            <form method="POST" :action="'{{ url('/designations') }}/' + editId" class="space-y-4 text-xs font-semibold">
                 @csrf
                 @method('PUT')
                 <div>
