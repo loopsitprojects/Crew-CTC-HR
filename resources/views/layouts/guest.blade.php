@@ -26,7 +26,7 @@
 
         <!-- Scripts & Styles -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
-        <link rel="stylesheet" href="{{ asset('css/crew-theme.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/crew-theme.css') }}?v={{ filemtime(public_path('css/crew-theme.css')) }}">
 
         <!-- Lucide Icons -->
         <script src="https://unpkg.com/lucide@latest"></script>
@@ -58,7 +58,7 @@
 
         <div class="crew-auth-shell">
             <!-- Left Midnight Navy Brand Panel (Matches Crew PDF Page 1–2) -->
-            <section class="crew-auth-hero hidden lg:flex flex-col justify-between p-12 xl:p-16">
+            <section class="crew-auth-hero">
                 <!-- Top Brand Wordmark -->
                 <div>
                     <a href="{{ url('/') }}" class="inline-flex flex-col group focus:outline-none">
@@ -67,12 +67,12 @@
                 </div>
 
                 <!-- Center Messaging -->
-                <div class="max-w-md space-y-6 my-auto py-12">
+                <div class="crew-auth-hero-center">
                     <h1 class="crew-auth-headline">
                         Great teams aren't<br>bound by borders.
                     </h1>
 
-                    <ul class="space-y-3.5 crew-auth-bullet">
+                    <ul class="crew-auth-bullet">
                         <li class="flex items-center gap-3">
                             <span class="crew-auth-check">
                                 <svg class="w-3 h-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-7.5"/></svg>
@@ -95,17 +95,17 @@
                 </div>
 
                 <!-- Bottom Live Dual-Timezone & CTC Attribution -->
-                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-400 tabular-nums">
-                    <span x-show="colomboTime">Colombo <strong class="text-slate-200 font-semibold" x-text="colomboTime"></strong></span>
-                    <span x-show="melbourneTime">Melbourne <strong class="text-slate-200 font-semibold" x-text="melbourneTime"></strong></span>
-                    <span class="text-slate-400/90">By Ceylon Talent Connect</span>
+                <div class="crew-auth-meta">
+                    <span x-show="colomboTime">Colombo <strong class="font-semibold text-white" x-text="colomboTime"></strong></span>
+                    <span x-show="melbourneTime">Melbourne <strong class="font-semibold text-white" x-text="melbourneTime"></strong></span>
+                    <span style="color:#94A3B8;">By Ceylon Talent Connect</span>
                 </div>
             </section>
 
             <!-- Right Form Panel (Subtle Lavender-Blue Glow + Floating White Card) -->
-            <section class="crew-auth-panel flex flex-col justify-center items-center px-5 py-10 sm:px-8 min-h-screen relative">
+            <section class="crew-auth-panel">
                 <!-- Theme Toggle -->
-                <div class="absolute top-5 right-5 z-20">
+                <div class="crew-auth-theme-wrap">
                     <button type="button"
                             @click="toggleTheme()"
                             class="crew-auth-toggle-btn transition-all cursor-pointer shadow-xs"
@@ -117,7 +117,7 @@
 
                 <div class="crew-auth-wrap relative z-10 space-y-6">
                     <!-- Mobile Brand Header -->
-                    <div class="flex lg:hidden flex-col items-center text-center mb-2">
+                    <div class="crew-auth-mobile-only mb-2">
                         <a href="{{ url('/') }}" class="inline-flex flex-col items-center">
                             <x-crew-logo variant="light" size="lg" class="dark:hidden items-center" />
                             <x-crew-logo variant="dark" size="lg" class="hidden dark:inline-flex items-center" />
@@ -125,12 +125,12 @@
                     </div>
 
                     <!-- Floating Auth Card -->
-                    <div class="crew-auth-card p-7 sm:p-9">
+                    <div class="crew-auth-card">
                         {{ $slot }}
                     </div>
 
                     <!-- Mobile Footer -->
-                    <p class="text-center text-[11px] font-medium text-slate-500 dark:text-slate-400 lg:hidden tabular-nums">
+                    <p class="crew-auth-mobile-footer tabular-nums">
                         <span x-show="colomboTime">Colombo <span x-text="colomboTime"></span> &middot; </span>
                         <span x-show="melbourneTime">Melbourne <span x-text="melbourneTime"></span> &middot; </span>
                         By Ceylon Talent Connect

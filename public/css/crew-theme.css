@@ -716,3 +716,204 @@ html.dark .crew-auth-toggle-btn {
 .crew-sidebar-divider {
     border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
+
+/* =========================================================
+   Explicit Auth Layout, Card, Password Toggle & Responsive Rules
+   (100% independent of Tailwind's compiled bundle)
+   ========================================================= */
+.crew-auth-shell {
+    min-height: 100vh;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    background-color: #FBFBFD;
+}
+
+.crew-auth-hero {
+    display: none;
+    background-color: #0A1128;
+    background-image:
+        radial-gradient(620px circle at 10% 8%, rgba(217, 29, 114, 0.14), transparent 58%),
+        radial-gradient(540px circle at 88% 92%, rgba(37, 99, 235, 0.18), transparent 58%);
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    padding: 48px;
+}
+
+.crew-auth-hero-center {
+    max-width: 440px;
+    margin: auto 0;
+    padding: 40px 0;
+}
+
+.crew-auth-hero-center ul {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+}
+
+.crew-auth-hero-center li + li {
+    margin-top: 14px;
+}
+
+.crew-auth-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 24px;
+    position: relative;
+}
+
+.crew-auth-card {
+    padding: 36px 32px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 639px) {
+    .crew-auth-card {
+        padding: 28px 22px;
+    }
+}
+
+.crew-auth-mobile-only {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.crew-auth-mobile-footer {
+    display: block;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748B;
+}
+
+.crew-auth-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 20px;
+    row-gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #94A3B8;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 1024px) {
+    .crew-auth-shell {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .crew-auth-hero {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .crew-auth-panel {
+        padding: 48px 40px;
+    }
+
+    .crew-auth-mobile-only,
+    .crew-auth-mobile-footer {
+        display: none !important;
+    }
+}
+
+@media (min-width: 1280px) {
+    .crew-auth-hero {
+        padding: 64px;
+    }
+}
+
+/* Password field + Show/Hide toggle */
+.crew-auth-pass-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.crew-auth-pass-input {
+    padding-right: 60px !important;
+}
+
+.crew-auth-pass-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: 0;
+    padding: 4px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--crew-blue);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.crew-auth-pass-toggle:hover {
+    color: var(--crew-blue-hover);
+    text-decoration: underline;
+}
+
+html.dark .crew-auth-pass-toggle {
+    color: #60A5FA;
+}
+
+/* Clean autofill background on auth inputs */
+.crew-auth-input:-webkit-autofill,
+.crew-auth-input:-webkit-autofill:hover,
+.crew-auth-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 100px #FFFFFF inset !important;
+    -webkit-text-fill-color: #0A1128 !important;
+    caret-color: #0A1128;
+}
+
+html.dark .crew-auth-input:-webkit-autofill,
+html.dark .crew-auth-input:-webkit-autofill:hover,
+html.dark .crew-auth-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 100px #131E38 inset !important;
+    -webkit-text-fill-color: #F1F5F9 !important;
+    caret-color: #F1F5F9;
+}
+
+/* Auth checkbox & submit button polish */
+.crew-auth-theme-wrap {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+}
+
+.crew-auth-submit {
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+/* Dual-timezone pill responsive visibility (doesn't rely on xl:inline-flex) */
+.crew-tz-pill {
+    display: none;
+}
+
+@media (min-width: 1280px) {
+    .crew-tz-pill {
+        display: inline-flex;
+    }
+}

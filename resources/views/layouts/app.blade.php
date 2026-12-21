@@ -26,7 +26,7 @@
 
     <!-- Tailwind CSS & Crew Brand Theme -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link rel="stylesheet" href="{{ asset('css/crew-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/crew-theme.css') }}?v={{ filemtime(public_path('css/crew-theme.css')) }}">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -751,7 +751,7 @@
                     </div>
                 @endif
                 <!-- Live Dual-Timezone Pill (Colombo / Melbourne) -->
-                <div x-show="colomboTime" x-cloak class="crew-tz-pill hidden xl:inline-flex">
+                <div x-show="colomboTime" x-cloak class="crew-tz-pill">
                     <span>Colombo <strong class="font-semibold" style="color:var(--crew-text);" x-text="colomboTime"></strong></span>
                     <span class="text-slate-300 dark:text-slate-600">&middot;</span>
                     <span>Melbourne <strong class="font-semibold" style="color:var(--crew-text);" x-text="melbourneTime"></strong></span>

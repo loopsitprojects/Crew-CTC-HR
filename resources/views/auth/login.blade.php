@@ -58,17 +58,17 @@
                     <a href="{{ route('password.request') }}" class="crew-auth-link">Forgot password?</a>
                 @endif
             </div>
-            <div class="relative flex items-center">
+            <div class="crew-auth-pass-wrap">
                 <input id="password"
                        :type="showPass ? 'text' : 'password'"
                        name="password"
                        required
                        autocomplete="current-password"
                        placeholder="••••••••••••"
-                       class="crew-auth-input pr-14" />
+                       class="crew-auth-input crew-auth-pass-input" />
                 <button type="button"
                         @click="showPass = !showPass"
-                        class="absolute right-3.5 crew-auth-link focus:outline-none cursor-pointer"
+                        class="crew-auth-pass-toggle focus:outline-none"
                         x-text="showPass ? 'Hide' : 'Show'">
                 </button>
             </div>
@@ -88,9 +88,8 @@
         </div>
 
         <!-- Primary Submit Button -->
-        <div class="pt-1.5">
-            <button type="submit"
-                    class="crew-btn-primary w-full py-2.5 px-4 flex items-center justify-center gap-2 cursor-pointer" style="font-size:13.5px;">
+        <div class="pt-1">
+            <button type="submit" class="crew-btn-primary crew-auth-submit">
                 <span>Sign in</span>
             </button>
         </div>
