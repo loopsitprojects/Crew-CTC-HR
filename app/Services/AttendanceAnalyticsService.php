@@ -39,7 +39,7 @@ class AttendanceAnalyticsService
             'working_days' => $totalAttended ?: 600,
             'scheduled_days' => $scheduledDays ?: 644,
             'period_label' => '1 Apr – 31 Aug 2026',
-            'source_label' => 'Loops HR automated timesheets and leave records. Generated live from system database.',
+            'source_label' => 'Crew automated timesheets and leave records. Generated live from system database.',
         ];
     }
 
@@ -98,7 +98,7 @@ class AttendanceAnalyticsService
                 $out = Carbon::parse($att->clock_out);
                 $outMins = $out->hour * 60 + $out->minute;
                 $outMinsList[] = $outMins;
-                if ($outMins < 17 * 60 + 30) {
+                if ($outMins < 17 * 60) {
                     $earlyLeaveCount++;
                 }
                 if ($outMins >= 18 * 60 + 30) {
@@ -110,15 +110,16 @@ class AttendanceAnalyticsService
         sort($inMinsList);
         sort($outMinsList);
 
+        $outCount = count($outMinsList);
         $avgInMins = round(array_sum($inMinsList) / $presentCount);
-        $avgOutMins = round(array_sum($outMinsList) / $presentCount);
+        $avgOutMins = $outCount > 0 ? round(array_sum($outMinsList) / $outCount) : 0;
         $medInMins = $inMinsList[floor($presentCount / 2)];
-        $medOutMins = $outMinsList[floor($presentCount / 2)];
+        $medOutMins = $outCount > 0 ? $outMinsList[floor($outCount / 2)] : 0;
 
         $avgInStr = sprintf('%02d:%02d', floor($avgInMins / 60), $avgInMins % 60);
-        $avgOutStr = sprintf('%02d:%02d', floor($avgOutMins / 60), $avgOutMins % 60);
+        $avgOutStr = $outCount > 0 ? sprintf('%02d:%02d', floor($avgOutMins / 60), $avgOutMins % 60) : '—';
         $medInStr = sprintf('%02d:%02d', floor($medInMins / 60), $medInMins % 60);
-        $medOutStr = sprintf('%02d:%02d', floor($medOutMins / 60), $medOutMins % 60);
+        $medOutStr = $outCount > 0 ? sprintf('%02d:%02d', floor($medOutMins / 60), $medOutMins % 60) : '—';
 
         $avgDayMinutes = round(($totalHoursSum / $presentCount) * 60);
         $avgDayH = floor($avgDayMinutes / 60);
@@ -126,9 +127,9 @@ class AttendanceAnalyticsService
         $avgDayLengthStr = sprintf('%dh %02dm', $avgDayH, $avgDayM);
 
         $latePct = round(($lateDaysCount / $presentCount) * 100);
-        $earlyPct = round(($earlyLeaveCount / $presentCount) * 100);
+        $earlyPct = $outCount > 0 ? round(($earlyLeaveCount / $outCount) * 100) : 0;
         $arriveBefore9Pct = round(($arriveBefore9Count / $presentCount) * 100);
-        $past1830Pct = round(($past1830Count / $presentCount) * 100);
+        $past1830Pct = $outCount > 0 ? round(($past1830Count / $outCount) * 100) : 0;
 
         $leaveDaysCount = Attendance::where('status', 'On Leave')->orWhereNull('clock_in')->count();
         $absenceRatePct = $totalRecords > 0 ? round(($leaveDaysCount / $totalRecords) * 100, 1) : 0;
@@ -161,7 +162,7 @@ class AttendanceAnalyticsService
                 'days_leaving_early' => [
                     'label' => 'DAYS LEAVING EARLY',
                     'value' => "{$earlyPct}%",
-                    'subtext' => "Before 17:00 ({$earlyLeaveCount} of {$presentCount} days)",
+                    'subtext' => "Before 17:00 ({$earlyLeaveCount} of {$outCount} clocked-out days)",
                     'highlight' => 'emerald',
                 ],
                 'absence_rate' => [

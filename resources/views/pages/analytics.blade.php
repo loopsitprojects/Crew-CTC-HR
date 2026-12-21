@@ -62,49 +62,49 @@
 }">
 
     <!-- ==================== 1. UNIFIED TOP FILTER & NAVIGATION BAR ==================== -->
-    <div class="bg-white dark:bg-[#111927] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.08),0_2px_4px_-1px_rgba(15,23,42,0.04)] flex flex-wrap items-center justify-between gap-4 transition-all">
+    <div class="crew-analytics-bar transition-all">
         
         <!-- Left: Filters (Reporting Period & Department Quick Selector) -->
         <div class="flex flex-wrap items-center gap-2.5">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                <i class="ph ph-calendar text-indigo-500 text-sm"></i>
-                <span>1 Apr – 31 Aug 2026</span>
+            <div class="crew-filter-chip">
+                <i class="ph ph-calendar text-blue-600 text-sm"></i>
+                <span>{{ $shiftConfig['period_label'] ?? '1 Apr – 31 Aug 2026' }}</span>
             </div>
 
             <!-- Department Filter Dropdown -->
-            <div class="relative flex items-center">
+            <div class="crew-select-wrap">
                 <select x-model="deptFilter" 
                         @change="page = 1"
-                        class="h-8.5 pl-3 pr-7 bg-slate-100 hover:bg-slate-200/70 dark:bg-slate-800 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer appearance-none">
+                        class="crew-select-input">
                     <option value="all">All Departments</option>
                     @foreach($allDepartments as $deptOpt)
                         <option value="{{ $deptOpt->name }}">{{ $deptOpt->name }}</option>
                     @endforeach
                 </select>
-                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute right-2 pointer-events-none"></i>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 crew-select-chevron"></i>
             </div>
         </div>
 
         <!-- Center: Progressive Disclosure Sub-Tabs -->
-        <div class="inline-flex p-1 bg-slate-100 dark:bg-[#0c1322] rounded-xl border border-slate-200/80 dark:border-slate-800 text-xs font-bold">
+        <div class="crew-tab-group">
             <button type="button" 
                     @click="activeTab = 'overview'" 
-                    :class="activeTab === 'overview' ? 'bg-indigo-600 text-white shadow-2xs font-black' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-bold'"
-                    class="px-4 py-2 rounded-lg transition-all flex items-center gap-2 cursor-pointer">
+                    :class="activeTab === 'overview' ? 'is-active' : ''"
+                    class="crew-tab-btn">
                 <i class="ph ph-squares-four text-sm"></i>
                 <span>Overview</span>
             </button>
             <button type="button" 
                     @click="activeTab = 'behavioral'" 
-                    :class="activeTab === 'behavioral' ? 'bg-indigo-600 text-white shadow-2xs font-black' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-bold'"
-                    class="px-4 py-2 rounded-lg transition-all flex items-center gap-2 cursor-pointer">
+                    :class="activeTab === 'behavioral' ? 'is-active' : ''"
+                    class="crew-tab-btn">
                 <i class="ph ph-brain text-sm"></i>
                 <span>Behavioral Insights</span>
             </button>
             <button type="button" 
                     @click="activeTab = 'matrix'" 
-                    :class="activeTab === 'matrix' ? 'bg-indigo-600 text-white shadow-2xs font-black' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-bold'"
-                    class="px-4 py-2 rounded-lg transition-all flex items-center gap-2 cursor-pointer">
+                    :class="activeTab === 'matrix' ? 'is-active' : ''"
+                    class="crew-tab-btn">
                 <i class="ph ph-table text-sm"></i>
                 <span>Department & Employee Matrix</span>
             </button>
@@ -112,34 +112,32 @@
 
         <!-- Right: Actions (Methodology Drawer Trigger & Standard Icon Buttons) -->
         <div class="flex items-center gap-2">
-            <!-- Methodology Button -->
             <button type="button" 
                     @click="methodologyOpen = true" 
-                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 transition-all cursor-pointer"
+                    class="crew-icon-btn"
                     title="Open Methodology & Policy Definitions">
-                <i class="ph ph-info text-indigo-500 text-sm"></i>
+                <i class="ph ph-info text-blue-600 text-sm"></i>
                 <span class="hidden sm:inline">Methodology</span>
             </button>
 
-            <!-- PDF Icon Button -->
             <a href="{{ route('analytics.export', ['type' => 'executive', 'format' => 'pdf']) }}" 
                target="_blank"
                title="Download Executive PDF Report"
-               class="p-2 rounded-xl text-white bg-rose-600 hover:bg-rose-500 shadow-sm transition-all flex items-center justify-center">
+               class="crew-icon-btn crew-icon-btn-sq"
+               style="background:#FEE2E2;border-color:#FECACA;color:#DC2626;">
                 <i class="ph ph-file-pdf text-base"></i>
             </a>
 
-            <!-- CSV Icon Button -->
             <a href="{{ route('analytics.export', ['type' => 'executive', 'format' => 'csv']) }}" 
                title="Export CSV Dataset"
-               class="p-2 rounded-xl text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 transition-all flex items-center justify-center">
-                <i class="ph ph-file-csv text-emerald-600 text-base"></i>
+               class="crew-icon-btn crew-icon-btn-sq"
+               style="color:#15803D;">
+                <i class="ph ph-file-csv text-base"></i>
             </a>
 
-            <!-- Print Icon Button -->
             <button type="button" 
                     onclick="window.print()" 
-                    class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer flex items-center justify-center"
+                    class="crew-icon-btn crew-icon-btn-sq"
                     title="Print Analytics View">
                 <i class="ph ph-printer text-base"></i>
             </button>
@@ -150,166 +148,131 @@
     <!-- ============================================================== -->
     <!-- TAB 1: OVERVIEW (TOP-LEVEL KPIS & DAILY SUMMARY) -->
     <!-- ============================================================== -->
-    <div x-show="activeTab === 'overview'" class="space-y-8" x-cloak>
+    <div x-show="activeTab === 'overview'" class="space-y-6" x-cloak>
 
         <!-- 1. HERO SUMMARY & SHIFT PARAMETERS BAR -->
-        <div class="bg-white dark:bg-[#111927] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-6">
+        <div class="crew-card p-6 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-center gap-3">
-                    <div>
-                        <div class="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                            Workforce Benchmarks & Shift Target
-                        </div>
-                        <div class="flex items-center gap-2 mt-0.5">
-                            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-                                Executive Attendance & Workforce Analytics
-                            </h2>
-                            <!-- Concise (i) Info Icon with Hover Tooltip replacing long text -->
-                            <div class="relative" x-data="{ openTooltip: false }">
-                                <button type="button" 
-                                        @mouseenter="openTooltip = true" 
-                                        @mouseleave="openTooltip = false" 
-                                        @click="openTooltip = !openTooltip"
-                                        class="p-1 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg cursor-pointer transition-colors"
-                                        title="View analysis details">
-                                    <i data-lucide="info" class="w-4 h-4"></i>
-                                </button>
-                                <div x-show="openTooltip" 
-                                     x-cloak
-                                     class="absolute left-0 sm:left-auto sm:right-0 top-7 z-30 w-80 p-3.5 bg-slate-900 text-slate-100 dark:bg-slate-800 text-xs rounded-xl shadow-xl border border-slate-700/80 leading-relaxed font-medium">
-                                    {{ $executiveSummary['narrative'] }}
-                                </div>
+                <div>
+                    <div class="crew-shift-label">
+                        Workforce Benchmarks &amp; Shift Target
+                    </div>
+                    <div class="flex items-center gap-2 mt-1">
+                        <h2 class="crew-page-title">
+                            Executive Attendance &amp; Workforce Analytics
+                        </h2>
+                        <div class="relative" x-data="{ openTooltip: false }">
+                            <button type="button" 
+                                    @mouseenter="openTooltip = true" 
+                                    @mouseleave="openTooltip = false" 
+                                    @click="openTooltip = !openTooltip"
+                                    class="p-1 text-slate-400 hover:text-blue-600 rounded-lg cursor-pointer transition-colors"
+                                    title="View analysis details">
+                                <i data-lucide="info" class="w-4 h-4"></i>
+                            </button>
+                            <div x-show="openTooltip" 
+                                 x-cloak
+                                 class="absolute left-0 sm:left-auto sm:right-0 top-7 z-30 w-80 p-3.5 bg-slate-900 text-slate-100 text-xs rounded-xl shadow-xl border border-slate-700 leading-relaxed font-medium">
+                                {{ $executiveSummary['narrative'] }}
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2">
-                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Across recorded working days</span>
-                </div>
+                <span class="crew-pill crew-pill-info">Across recorded working days</span>
             </div>
 
             <!-- Shift Parameters Rule Bar -->
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#0c1322] border border-slate-200/80 dark:border-slate-800">
-                <div class="border-r border-slate-200/80 dark:border-slate-800/80 pr-2">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Shift Start</span>
-                    <span class="text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white block mt-0.5">{{ $shiftConfig['shift_start'] }}</span>
+            <div class="crew-shift-strip">
+                <div class="crew-shift-cell">
+                    <span class="crew-shift-label">Shift Start</span>
+                    <span class="crew-shift-value">{{ $shiftConfig['shift_start'] }}</span>
                 </div>
-                <div class="border-r border-slate-200/80 dark:border-slate-800/80 pr-2">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-amber-500 block">Grace Until</span>
-                    <span class="text-xl sm:text-2xl font-black font-mono text-amber-600 dark:text-amber-400 block mt-0.5">{{ $shiftConfig['grace_until'] }}</span>
+                <div class="crew-shift-cell">
+                    <span class="crew-shift-label" style="color:#B45309;">Grace Until</span>
+                    <span class="crew-shift-value" style="color:#B45309;">{{ $shiftConfig['grace_until'] }}</span>
                 </div>
-                <div class="border-r border-slate-200/80 dark:border-slate-800/80 pr-2">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Shift End</span>
-                    <span class="text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white block mt-0.5">{{ $shiftConfig['shift_end'] }}</span>
+                <div class="crew-shift-cell">
+                    <span class="crew-shift-label">Shift End</span>
+                    <span class="crew-shift-value">{{ $shiftConfig['shift_end'] }}</span>
                 </div>
-                <div class="border-r border-slate-200/80 dark:border-slate-800/80 pr-2">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Active Staff</span>
-                    <span class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white block mt-0.5">{{ $shiftConfig['staff_count'] }}</span>
+                <div class="crew-shift-cell">
+                    <span class="crew-shift-label">Active Staff</span>
+                    <span class="crew-shift-value">{{ $shiftConfig['staff_count'] }}</span>
                 </div>
-                <div>
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Working Days</span>
-                    <span class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white block mt-0.5">{{ number_format($shiftConfig['working_days']) }}</span>
+                <div class="crew-shift-cell">
+                    <span class="crew-shift-label">Working Days</span>
+                    <span class="crew-shift-value">{{ number_format($shiftConfig['working_days']) }}</span>
                 </div>
             </div>
 
-            <!-- "The Office at a Glance" — 6 Key Metric Cards with Purpose-Driven Color Palette -->
+            <!-- "The Office at a Glance" — 6 Clean Crew KPI Cards with Live Dynamic Subtext -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- KPI 1: Avg In (Primary Brand Accent) -->
-                <div class="p-6 rounded-2xl bg-slate-50/70 dark:bg-[#0c1322] border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Average Clock-In</span>
-                        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                <div class="crew-kpi-card">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="crew-kpi-label">Average Clock-In</span>
+                        <span class="crew-pill crew-pill-info">Check-in</span>
                     </div>
-                    <div class="text-3xl font-black font-mono text-slate-900 dark:text-white mt-2">
-                        {{ $executiveSummary['kpis']['avg_clock_in']['value'] }}
-                    </div>
-                    <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-1">
-                        Median 09:12 · 33% on time
-                    </div>
+                    <div class="crew-kpi-value">{{ $executiveSummary['kpis']['avg_clock_in']['value'] }}</div>
+                    <div class="crew-kpi-sub">{{ $executiveSummary['kpis']['avg_clock_in']['subtext'] }}</div>
                 </div>
 
-                <!-- KPI 2: Avg Out (Muted Indigo / Amber Target) -->
-                <div class="p-6 rounded-2xl bg-slate-50/70 dark:bg-[#0c1322] border border-slate-200/80 dark:border-slate-800 hover:border-amber-500/50 transition-all">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Average Clock-Out</span>
-                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                <div class="crew-kpi-card">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="crew-kpi-label">Average Clock-Out</span>
+                        <span class="crew-pill crew-pill-warning">Check-out</span>
                     </div>
-                    <div class="text-3xl font-black font-mono text-amber-600 dark:text-amber-400 mt-2">
-                        {{ $executiveSummary['kpis']['avg_clock_out']['value'] }}
-                    </div>
-                    <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-1">
-                        Median 18:20 · 42% past 18:30
-                    </div>
+                    <div class="crew-kpi-value">{{ $executiveSummary['kpis']['avg_clock_out']['value'] }}</div>
+                    <div class="crew-kpi-sub">{{ $executiveSummary['kpis']['avg_clock_out']['subtext'] }}</div>
                 </div>
 
-                <!-- KPI 3: Day Length (Muted Indigo Accent) -->
-                <div class="p-6 rounded-2xl bg-slate-50/70 dark:bg-[#0c1322] border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500/50 transition-all">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Average Day Length</span>
-                        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                <div class="crew-kpi-card">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="crew-kpi-label">Average Day Length</span>
+                        <span class="crew-pill crew-pill-purple">Duration</span>
                     </div>
-                    <div class="text-3xl font-black font-mono text-slate-900 dark:text-white mt-2">
-                        {{ $executiveSummary['kpis']['avg_day_length']['value'] }}
-                    </div>
-                    <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-1">
-                        8h 00m standard target
-                    </div>
+                    <div class="crew-kpi-value">{{ $executiveSummary['kpis']['avg_day_length']['value'] }}</div>
+                    <div class="crew-kpi-sub">{{ $executiveSummary['kpis']['avg_day_length']['subtext'] }}</div>
                 </div>
 
-                <!-- KPI 4: Late Arrivals (Coral Red Alert) -->
-                <div class="p-6 rounded-2xl bg-slate-50/70 dark:bg-[#0c1322] border border-slate-200/80 dark:border-slate-800 hover:border-rose-500/50 transition-all">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-rose-600 dark:text-rose-400">Late Arrival Rate</span>
-                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                <div class="crew-kpi-card">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="crew-kpi-label">Late Arrival Rate</span>
+                        <span class="crew-pill crew-pill-danger">Past 09:30</span>
                     </div>
-                    <div class="text-3xl font-black text-rose-600 dark:text-rose-400 mt-2">
-                        {{ $executiveSummary['kpis']['days_arriving_late']['value'] }}
-                    </div>
-                    <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-1">
-                        161 of 614 days (&gt;09:30)
-                    </div>
+                    <div class="crew-kpi-value">{{ $executiveSummary['kpis']['days_arriving_late']['value'] }}</div>
+                    <div class="crew-kpi-sub">{{ $executiveSummary['kpis']['days_arriving_late']['subtext'] }}</div>
                 </div>
 
-                <!-- KPI 5: Leaving Early (Mint Green Success) -->
-                <div class="p-6 rounded-2xl bg-slate-50/70 dark:bg-[#0c1322] border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/50 transition-all">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Early Departure Rate</span>
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <div class="crew-kpi-card">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="crew-kpi-label">Early Departure Rate</span>
+                        <span class="crew-pill crew-pill-success">Before 17:00</span>
                     </div>
-                    <div class="text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-2">
-                        {{ $executiveSummary['kpis']['days_leaving_early']['value'] }}
-                    </div>
-                    <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-1 font-bold">
-                        0% Below Target
-                    </div>
+                    <div class="crew-kpi-value">{{ $executiveSummary['kpis']['days_leaving_early']['value'] }}</div>
+                    <div class="crew-kpi-sub">{{ $executiveSummary['kpis']['days_leaving_early']['subtext'] }}</div>
                 </div>
 
-                <!-- KPI 6: Absence Rate (Slate Blue Secondary Metric) -->
-                <div class="p-6 rounded-2xl bg-slate-50/70 dark:bg-[#0c1322] border border-slate-200/80 dark:border-slate-800 hover:border-cyan-500/50 transition-all">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-cyan-600 dark:text-cyan-400">Absence Rate</span>
-                        <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+                <div class="crew-kpi-card">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="crew-kpi-label">Absence Rate</span>
+                        <span class="crew-pill crew-pill-info">Leave / Absent</span>
                     </div>
-                    <div class="text-3xl font-black text-cyan-600 dark:text-cyan-400 mt-2">
-                        {{ $executiveSummary['kpis']['absence_rate']['value'] }}
-                    </div>
-                    <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-1">
-                        20 of 634 scheduled days
-                    </div>
+                    <div class="crew-kpi-value">{{ $executiveSummary['kpis']['absence_rate']['value'] }}</div>
+                    <div class="crew-kpi-sub">{{ $executiveSummary['kpis']['absence_rate']['subtext'] }}</div>
                 </div>
             </div>
         </div>
 
 
         <!-- 2. "EVERYONE'S AVERAGE DAY" HORIZONTAL GANTT CHART -->
-        <div class="bg-white dark:bg-[#111927] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-sm space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div class="crew-card p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b crew-divider pb-4">
                 <div>
-                    <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">Average Working Day by Employee</h3>
-                    <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-600 dark:text-slate-300 mt-1.5">
+                    <h3 class="text-base sm:text-lg font-bold tracking-tight" style="color:var(--crew-text);">Average Working Day by Employee</h3>
+                    <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-500 mt-1.5">
                         <div class="flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded bg-indigo-600"></span>
+                            <span class="w-3 h-3 rounded crew-bar-primary"></span>
                             <span>Shift 09:00–17:00</span>
                         </div>
                         <div class="flex items-center gap-1.5">
@@ -370,7 +333,7 @@
                             @endif
 
                             <!-- Blue/Indigo Segment: 09:00 - 17:00 -->
-                            <div class="absolute top-0.5 bottom-0.5 rounded-l-sm bg-indigo-600 dark:bg-indigo-500 shadow-xs transition-all group-hover:brightness-110"
+                            <div class="absolute top-0.5 bottom-0.5 rounded-l-sm crew-bar-primary transition-all group-hover:brightness-110"
                                  style="left: {{ $person['left_pct'] }}%; width: {{ $person['blue_width_pct'] }}%;"></div>
 
                             <!-- Soft Amber Segment: After 17:00 -->
@@ -431,7 +394,7 @@
                                 <div class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-slate-900 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap z-20">
                                     {{ $bucket['time'] }} ({{ $bucket['count'] }} days)
                                 </div>
-                                <div class="w-full rounded-t-sm transition-all duration-300 {{ $bucket['is_late'] ? 'bg-amber-500' : 'bg-indigo-600 dark:bg-indigo-500' }}"
+                                <div class="w-full rounded-t-sm transition-all duration-300 {{ $bucket['is_late'] ? 'bg-amber-500' : 'crew-bar-primary' }}"
                                      style="height: {{ $heightPct }}%;"></div>
                             </div>
                         @endforeach
@@ -568,7 +531,7 @@
                                 <span class="font-bold font-mono text-slate-600 dark:text-slate-400">{{ $dept['late_rate'] }}% Late</span>
                             </div>
                             <div class="h-2.5 w-full rounded-md bg-slate-100 dark:bg-slate-800 relative overflow-hidden">
-                                <div class="absolute top-0 bottom-0 bg-indigo-600" style="left: {{ $dept['in_pct'] }}%; width: {{ $dept['blue_width'] }}%;"></div>
+                                <div class="absolute top-0 bottom-0 crew-bar-primary" style="left: {{ $dept['in_pct'] }}%; width: {{ $dept['blue_width'] }}%;"></div>
                                 <div class="absolute top-0 bottom-0 bg-amber-500" style="left: {{ $dept['in_pct'] + $dept['blue_width'] }}%; width: {{ $dept['orange_width'] }}%;"></div>
                             </div>
                         </div>
