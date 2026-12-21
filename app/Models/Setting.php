@@ -50,7 +50,7 @@ class Setting extends Model
             if ($path && File::exists(public_path($path))) {
                 return asset($path);
             }
-            return asset('LoopsBlack.png');
+            return asset('crew.jpeg');
         }
 
         // Dark / Primary logo (used in dark sidebar and dark theme)
@@ -80,7 +80,7 @@ class Setting extends Model
         if ($path && File::exists(public_path($path))) {
             return asset($path);
         }
-        return asset('loops-icon.png');
+        return asset('crew-icon.svg');
     }
 
     /**
@@ -113,10 +113,10 @@ class Setting extends Model
             return 'data:' . $mime . ';base64,' . base64_encode(File::get($fullPath));
         }
 
-        // Fallback to default black logo
-        $defaultPath = public_path('LoopsBlack.png');
+        // Fallback to Crew brand mark
+        $defaultPath = public_path('crew.jpeg');
         if (File::exists($defaultPath)) {
-            return 'data:image/png;base64,' . base64_encode(File::get($defaultPath));
+            return 'data:image/jpeg;base64,' . base64_encode(File::get($defaultPath));
         }
 
         return '';

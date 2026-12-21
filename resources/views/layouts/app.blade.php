@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-[#EEF2F6] dark:bg-[#070B14] overflow-hidden">
+<html lang="en" class="h-full bg-[#F3F5FA] dark:bg-[#070D1E] overflow-hidden">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $title ?? 'Loops HR - Enterprise Portal' }}</title>
+    <title>{{ $title ?? 'Crew — People, connected.' }}</title>
 
     <script>
         if (localStorage.getItem('theme') === 'dark') {
@@ -16,8 +16,7 @@
     </script>
 
     <!-- Favicon & Icons -->
-    <link rel="icon" type="image/x-icon" href="{{ app_icon() }}">
-    <link rel="icon" type="image/png" href="{{ app_icon() }}">
+    <link rel="icon" type="image/svg+xml" href="{{ app_icon() }}">
     <link rel="apple-touch-icon" href="{{ app_icon() }}">
 
     <!-- Google Fonts: Plus Jakarta Sans -->
@@ -25,8 +24,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS -->
+    <!-- Tailwind CSS & Crew Brand Theme -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="{{ asset('css/crew-theme.css') }}">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -39,8 +39,8 @@
 
     <style>
         body { 
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Plus Jakarta Sans", system-ui, sans-serif;
-            letter-spacing: -0.012em;
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+            letter-spacing: -0.011em;
         }
         [x-cloak] { display: none !important; }
         .tabular-nums { font-variant-numeric: tabular-nums; }
@@ -63,10 +63,19 @@
     }
     </script>
 </head>
-<body class="h-screen overflow-hidden antialiased text-slate-800 bg-[#EEF2F6] dark:bg-[#070B14] dark:text-slate-100 transition-colors duration-200"
+<body class="h-screen overflow-hidden antialiased text-[#0A1128] bg-[#F3F5FA] dark:bg-[#070D1E] dark:text-slate-100 transition-colors duration-200"
       x-data="{ 
           role: '{{ session('current_role', 'Super (Admin)') }}', 
           theme: localStorage.getItem('theme') || 'light',
+          colomboTime: '',
+          melbourneTime: '',
+          updateClocks() {
+              const now = new Date();
+              try {
+                  this.colomboTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+                  this.melbourneTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'Australia/Melbourne', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+              } catch (e) {}
+          },
           sidebarCollapsed: localStorage.getItem('sidebarCollapsed') !== null ? (localStorage.getItem('sidebarCollapsed') === 'true') : false,
           activeContext: '{{ request()->routeIs('dashboard', 'leave.*', 'my-leaves.*', 'attendance.*', 'approvals.index', 'analytics.index') ? 'leave' : (request()->routeIs('appraisal.*') ? 'appraisal' : (request()->routeIs('employee.*', 'departments.*', 'designations.*', 'settings.department.*', 'payroll.*', 'recruitment.*') ? 'employees' : 'none')) }}',
           openModules: {
@@ -97,29 +106,24 @@
               this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
           }
       }"
-      x-init="if (theme === 'dark') document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark');">
+      x-init="updateClocks(); setInterval(() => updateClocks(), 30000); if (theme === 'dark') document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark');">
 
 <div class="h-screen flex overflow-hidden">
 
-    <!-- Collapsible Sidebar with Lucide Icons (Dual Theme: Light & Dark Mode Support) -->
-    <aside :class="sidebarCollapsed ? 'w-16' : 'w-64'" class="bg-[#0b132b] dark:bg-[#070e1b] border-r border-slate-800/80 flex flex-col justify-between h-screen shrink-0 z-20 shadow-2xl transition-all duration-300 ease-in-out">
+    <!-- Collapsible Midnight Navy Sidebar (Crew Design System) -->
+    <aside :class="sidebarCollapsed ? 'crew-sidebar-collapsed' : 'crew-sidebar-expanded'" class="crew-sidebar flex flex-col justify-between h-screen shrink-0 z-20 transition-all duration-300 ease-in-out">
         <div class="flex-1 flex flex-col min-h-0 overflow-y-auto">
-            <!-- Sidebar Brand Header (Logo Click Navigates to Home Dashboard) -->
-            <div class="h-16 flex items-center justify-center px-4 border-b border-slate-800/80 transition-all duration-300">
+            <!-- Sidebar Brand Header -->
+            <div class="crew-sidebar-brand crew-sidebar-header flex items-center px-4 transition-all duration-300 shrink-0" :class="sidebarCollapsed ? 'justify-center px-2' : 'justify-start px-5'">
                 <a href="{{ route('dashboard') }}" 
-                   class="flex items-center justify-center gap-2.5 w-full cursor-pointer group" 
-                   title="Go to Home Dashboard">
-                    <!-- Collapsed Mode: Icon Only -->
-                    <img x-show="sidebarCollapsed" 
-                         src="{{ app_icon() }}" 
-                         class="w-8 h-8 rounded-xl object-contain shrink-0 group-hover:scale-105 transition-all mx-auto shadow-sm" 
-                         alt="{{ app_setting('company_name', 'Loops HR') }} Icon">
-
-                    <!-- Expanded Mode: Brand Logo -->
-                    <div x-show="!sidebarCollapsed" class="flex items-center justify-center w-full">
-                        <img src="{{ app_logo('dark') }}" 
-                             class="h-9 w-auto max-w-[190px] object-contain shrink-0 group-hover:scale-105 transition-all mx-auto" 
-                             alt="{{ app_setting('company_name', 'Loops HR') }} Logo">
+                   class="flex items-center group focus:outline-none" 
+                   :class="sidebarCollapsed ? 'justify-center' : 'w-full'"
+                   title="Crew — People, connected.">
+                    <div x-show="sidebarCollapsed" x-cloak class="flex items-center justify-center">
+                        <x-crew-logo :compact="true" />
+                    </div>
+                    <div x-show="!sidebarCollapsed" class="flex items-center">
+                        <x-crew-logo variant="dark" size="md" />
                     </div>
                 </a>
             </div>
@@ -165,7 +169,7 @@
                         </div>
                         <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 {{ $isLeaveActive ? 'text-white' : 'text-slate-400' }}" :class="openModules.leave ? 'rotate-180' : ''"></i>
                     </button>
-                    <div x-show="openModules.leave" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l-2 border-slate-800/80 ml-3.5 mt-1'">
+                    <div x-show="openModules.leave" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l border-white/[0.08] ml-3.5 mt-1'">
                         @if($isModuleActive('Leave') && $canAccess('Leave'))
                         <a href="{{ route('dashboard') }}" 
                             title="Leave Dashboard"
@@ -229,7 +233,7 @@
                         @endif
                     </div>
                 </div>
-                <div class="border-t border-slate-800/80 mx-2 my-1.5"></div>
+                <div class="crew-sidebar-divider mx-2 my-1.5"></div>
                 @endif
 
                 <!-- Group 2: EMPLOYEES & WORKFORCE SUITE -->
@@ -247,7 +251,7 @@
                         </div>
                         <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 {{ $isEmployeesActive ? 'text-white' : 'text-slate-400' }}" :class="openModules.employees ? 'rotate-180' : ''"></i>
                     </button>
-                    <div x-show="openModules.employees" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l-2 border-slate-800/80 ml-3.5 mt-1'">
+                    <div x-show="openModules.employees" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l border-white/[0.08] ml-3.5 mt-1'">
                         @if($isModuleActive('Employee') && $canAccess('Employee'))
                         <a href="{{ route('employee.index') }}" 
                             title="Employee Directory"
@@ -282,7 +286,7 @@
                         @endif
                     </div>
                 </div>
-                <div class="border-t border-slate-800/80 mx-2 my-1.5"></div>
+                <div class="crew-sidebar-divider mx-2 my-1.5"></div>
                 @endif
 
                 <!-- Group 3: PAYROLL & PAYSLIPS SUITE -->
@@ -300,7 +304,7 @@
                         </div>
                         <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 {{ $isPayrollActive ? 'text-white' : 'text-slate-400' }}" :class="openModules.payroll ? 'rotate-180' : ''"></i>
                     </button>
-                    <div x-show="openModules.payroll" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l-2 border-slate-800/80 ml-3.5 mt-1'">
+                    <div x-show="openModules.payroll" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l border-white/[0.08] ml-3.5 mt-1'">
                         @if($normalizedRole !== 'Employee')
                         <a href="{{ route('payroll.index') }}" 
                             title="Monthly Payroll Master Register"
@@ -359,7 +363,7 @@
                         </a>
                     </div>
                 </div>
-                <div class="border-t border-slate-800/80 mx-2 my-1.5"></div>
+                <div class="crew-sidebar-divider mx-2 my-1.5"></div>
                 @endif
 
                 <!-- Group 4: RECRUITMENT ATS SUITE -->
@@ -377,7 +381,7 @@
                         </div>
                         <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 {{ $isRecruitmentActive ? 'text-white' : 'text-slate-400' }}" :class="openModules.recruitment ? 'rotate-180' : ''"></i>
                     </button>
-                    <div x-show="openModules.recruitment" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l-2 border-slate-800/80 ml-3.5 mt-1'">
+                    <div x-show="openModules.recruitment" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l border-white/[0.08] ml-3.5 mt-1'">
                         <a href="{{ route('recruitment.index') }}" 
                             title="Recruitment ATS"
                             :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
@@ -390,7 +394,7 @@
                         </a>
                     </div>
                 </div>
-                <div class="border-t border-slate-800/80 mx-2 my-1.5"></div>
+                <div class="crew-sidebar-divider mx-2 my-1.5"></div>
                 @endif
 
                 <!-- Group 5: PERFORMANCE MANAGEMENT SUITE -->
@@ -408,7 +412,7 @@
                         </div>
                         <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 {{ $isPerformanceActive ? 'text-white' : 'text-slate-400' }}" :class="openModules.performance ? 'rotate-180' : ''"></i>
                     </button>
-                    <div x-show="openModules.performance" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l-2 border-slate-800/80 ml-3.5 mt-1'">
+                    <div x-show="openModules.performance" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l border-white/[0.08] ml-3.5 mt-1'">
                         @if($normalizedRole === 'Employee')
                             <a href="{{ route('appraisal.index') }}" 
                                 title="Evaluation Form"
@@ -478,7 +482,7 @@
                 </div>
                 @endif
 
-                <div class="border-t border-slate-800/80 mx-2 my-1.5"></div>
+                <div class="crew-sidebar-divider mx-2 my-1.5"></div>
 
                 <!-- Group 6: SYSTEM & MODULE SETTINGS SUITE -->
                 @php 
@@ -499,7 +503,7 @@
                         </div>
                         <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 text-slate-400 group-hover:text-white" :class="openModules.settings ? 'rotate-180' : ''"></i>
                     </button>
-                    <div x-show="openModules.settings" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l-2 border-slate-800/80 ml-3.5 mt-1'">
+                    <div x-show="openModules.settings" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l border-white/[0.08] ml-3.5 mt-1'">
                         @if($isSettingsAdminOrHr)
                         <a href="{{ route('settings.index', ['module' => 'leave']) }}" 
                             title="Leave Management"
@@ -712,21 +716,20 @@
     }
 @endphp
 
-        <!-- Header Bar (Apple Liquid Glass Header) -->
-        <header class="h-16 bg-white/95 dark:bg-[#0B101D]/85 backdrop-blur-xl border-b border-slate-200/90 dark:border-white/[0.08] px-5 flex items-center justify-between shrink-0 z-10 transition-colors duration-200 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] dark:shadow-none">
+        <!-- Header Bar (Clean Crew White Header) -->
+        <header class="crew-header h-16 bg-white dark:bg-[#0B1226] border-b border-[#E8ECF4] dark:border-white/[0.08] px-5 lg:px-6 flex items-center justify-between shrink-0 z-10 transition-colors duration-200">
             <!-- Left Controls: Sidebar Toggle Button & Page Title -->
-            <div class="flex items-center gap-3.5 min-w-0">
-                <button @click="toggleSidebar()" class="p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100/80 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/10 rounded-xl transition-all active:scale-95 cursor-pointer shrink-0" title="Toggle Sidebar">
-                    <i data-lucide="panel-left" class="w-5 h-5"></i>
+            <div class="flex items-center gap-3 min-w-0">
+                <button @click="toggleSidebar()" class="p-2 text-slate-500 hover:text-[#0A1128] hover:bg-[#F3F5FA] dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/10 rounded-lg transition-all active:scale-95 cursor-pointer shrink-0" title="Toggle Sidebar">
+                    <i data-lucide="panel-left" class="w-[18px] h-[18px]"></i>
                 </button>
 
                 @if($isInnerPage)
-                    <div class="h-5 w-px bg-slate-200 dark:bg-white/10 shrink-0"></div>
                     <a href="{{ $moduleBackFallbackUrl }}"
                        onclick="handleModuleBack(event, '{{ $moduleBackFallbackUrl }}')"
-                       class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 rounded-xl border border-slate-200/80 dark:border-white/10 transition-all active:scale-95 cursor-pointer shrink-0 shadow-2xs group"
+                       class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-[#0A1128] dark:text-slate-300 dark:hover:text-white hover:bg-[#F3F5FA] dark:hover:bg-white/10 rounded-lg border border-[#E8ECF4] dark:border-white/10 transition-all active:scale-95 cursor-pointer shrink-0 group"
                        title="Back to previous page">
-                        <i data-lucide="arrow-left" class="w-4 h-4 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors"></i>
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 group-hover:text-[#2563EB] dark:group-hover:text-blue-400 transition-colors"></i>
                         <span class="hidden sm:inline">Back</span>
                     </a>
                 @endif
@@ -734,20 +737,25 @@
                 @hasSection('header_left')
                     @yield('header_left')
                 @elseif(isset($pageTitle) || isset($breadcrumb))
-                    <div class="h-5 w-px bg-slate-200 dark:bg-white/10 hidden sm:block shrink-0"></div>
-                    <h1 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight leading-none truncate">
+                    <h1 class="crew-page-title leading-none truncate">
                         {{ $pageTitle ?? $breadcrumb }}
                     </h1>
                 @endif
             </div>
 
-            <!-- Right Toolbar Controls: User Avatar + Bell + Theme + Sign Out -->
+            <!-- Right Toolbar Controls: Dual Timezone + Bell + User Avatar + Theme + Sign Out -->
             <div class="flex items-center gap-2.5 shrink-0">
                 @hasSection('header_actions')
-                    <div class="flex items-center gap-2.5 border-r border-slate-200 dark:border-white/[0.08] pr-4 mr-4">
+                    <div class="flex items-center gap-2 border-r border-[#E8ECF4] dark:border-white/[0.08] pr-3 mr-1">
                         @yield('header_actions')
                     </div>
                 @endif
+                <!-- Live Dual-Timezone Pill (Colombo / Melbourne) -->
+                <div x-show="colomboTime" x-cloak class="crew-tz-pill hidden xl:inline-flex">
+                    <span>Colombo <strong class="font-semibold" style="color:var(--crew-text);" x-text="colomboTime"></strong></span>
+                    <span class="text-slate-300 dark:text-slate-600">&middot;</span>
+                    <span>Melbourne <strong class="font-semibold" style="color:var(--crew-text);" x-text="melbourneTime"></strong></span>
+                </div>
                 <!-- Notification Bell Component with Slide-Over Panel -->
                 <div class="relative" x-data="{ 
                     notificationsOpen: false, 
@@ -925,20 +933,25 @@
                     $userAvatar = Auth::user()?->employee?->profile_picture;
                 @endphp
 
-                <!-- User Profile: Profile Picture & First Name Only -->
-                <div class="flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-white/10" title="{{ $fullName }}">
+                <!-- User Profile: Avatar Initials + Name + Role (Matches Crew PDF Header) -->
+                <div class="flex items-center gap-2.5 pl-2.5 border-l crew-divider" title="{{ $fullName }}">
                     @if($userAvatar)
                         <img src="{{ str_starts_with($userAvatar, 'http') ? $userAvatar : asset($userAvatar) }}" 
-                             class="w-8 h-8 rounded-full object-cover ring-2 ring-blue-500/20 shrink-0 shadow-xs" 
+                             class="w-9 h-9 rounded-full object-cover ring-2 ring-blue-500/20 shrink-0" 
                              alt="{{ $firstName }}">
                     @else
-                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-indigo-600 text-white flex items-center justify-center font-bold text-xs ring-2 ring-blue-500/20 shrink-0 shadow-xs">
+                        <div class="crew-avatar-initials">
                             {{ strtoupper(substr($firstName, 0, 2)) }}
                         </div>
                     @endif
-                    <span class="hidden sm:inline-block text-xs font-bold uppercase text-slate-900 dark:text-white leading-none truncate max-w-[120px]">
-                        {{ strtoupper($firstName) }}
-                    </span>
+                    <div class="hidden sm:flex flex-col leading-tight min-w-0">
+                        <span class="crew-user-name truncate max-w-[130px]">
+                            {{ $firstName }}
+                        </span>
+                        <span class="crew-user-role truncate max-w-[130px]">
+                            {{ $normalizedRole }}
+                        </span>
+                    </div>
                 </div>
 
                 <!-- Dark / Light Mode Toggle Button -->
@@ -1218,7 +1231,7 @@
             const dd = String(d).padStart(2, '0');
             const iso = `${year}-${mm}-${dd}`;
             const isSel = selected === iso;
-            html += `<button type="button" data-date="${iso}" class="h-8 w-8 mx-auto rounded-lg flex items-center justify-center transition-colors cursor-pointer ${isSel ? 'bg-indigo-600 text-white font-bold shadow-sm' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">${d}</button>`;
+            html += `<button type="button" data-date="${iso}" class="h-8 w-8 mx-auto rounded-lg flex items-center justify-center transition-colors cursor-pointer ${isSel ? 'bg-blue-600 text-white font-bold shadow-sm' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">${d}</button>`;
         }
         const total = firstDay + daysInMonth;
         for (let i = 1; total + i <= 42; i++) {
@@ -1300,18 +1313,18 @@
         function draw() {
             let hrs = '';
             for (let i = 1; i <= 12; i++) {
-                hrs += `<button type="button" data-h="${i}" class="w-full py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${h12 === i ? 'bg-indigo-600 text-white font-bold shadow-sm' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">${String(i).padStart(2, '0')}</button>`;
+                hrs += `<button type="button" data-h="${i}" class="w-full py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${h12 === i ? 'bg-blue-600 text-white font-bold shadow-sm' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">${String(i).padStart(2, '0')}</button>`;
             }
             let mins = '';
             for (let i = 0; i < 60; i += 1) {
-                mins += `<button type="button" data-m="${i}" class="w-full py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${m === i ? 'bg-indigo-600 text-white font-bold shadow-sm' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">${String(i).padStart(2, '0')}</button>`;
+                mins += `<button type="button" data-m="${i}" class="w-full py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${m === i ? 'bg-blue-600 text-white font-bold shadow-sm' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">${String(i).padStart(2, '0')}</button>`;
             }
             popup.innerHTML = `<div class="grid grid-cols-3 gap-2 text-center">
                 <div style="max-height:192px;overflow-y:auto;" class="space-y-1 pr-1">${hrs}</div>
                 <div style="max-height:192px;overflow-y:auto;" class="space-y-1 pr-1">${mins}</div>
                 <div class="space-y-1">
-                    <button type="button" data-ap="AM" class="w-full py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${ampm === 'AM' ? 'bg-indigo-600 text-white font-bold shadow-sm' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">AM</button>
-                    <button type="button" data-ap="PM" class="w-full py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${ampm === 'PM' ? 'bg-indigo-600 text-white font-bold shadow-sm' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">PM</button>
+                    <button type="button" data-ap="AM" class="w-full py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${ampm === 'AM' ? 'bg-blue-600 text-white font-bold shadow-sm' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">AM</button>
+                    <button type="button" data-ap="PM" class="w-full py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${ampm === 'PM' ? 'bg-blue-600 text-white font-bold shadow-sm' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}">PM</button>
                 </div>
             </div>`;
         }

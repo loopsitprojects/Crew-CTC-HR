@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => 'Loops HR - Appraisal Change Requests', 'breadcrumb' => 'Change Requests'])
+@extends('layouts.app', ['title' => 'Crew — Appraisal Change Requests', 'breadcrumb' => 'Change Requests'])
 
 @section('content')
 <div class="space-y-6" x-data="{

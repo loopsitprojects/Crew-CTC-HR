@@ -15,7 +15,20 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Plus Jakarta Sans', ...defaultTheme.fontFamily.sans],
+            },
+            colors: {
+                crew: {
+                    navy: '#0A1128',
+                    'navy-soft': '#111B3A',
+                    blue: '#2563EB',
+                    'blue-hover': '#1D4ED8',
+                    canvas: '#F3F5FA',
+                    border: '#E8ECF4',
+                    magenta: '#D91D72',
+                    red: '#EF1A2D',
+                    violet: '#7C2BC2',
+                },
             },
         },
     },

@@ -1,5 +1,5 @@
 @extends('layouts.app', [
-    'title' => 'Loops HR - ' . ($modulesList[$activeModule]['title'] ?? 'Settings'), 
+    'title' => 'Crew — ' . ($modulesList[$activeModule]['title'] ?? 'Settings'), 
     'breadcrumb' => 'Settings • ' . ($modulesList[$activeModule]['title'] ?? 'General')
 ])
 

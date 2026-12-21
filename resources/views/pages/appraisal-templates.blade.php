@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => 'Loops HR - Appraisal KPI Templates', 'breadcrumb' => 'KPI Templates'])
+@extends('layouts.app', ['title' => 'Crew — KPI Templates', 'breadcrumb' => 'KPI Templates'])
 
 @section('content')
 @php

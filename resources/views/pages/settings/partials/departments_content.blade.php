@@ -27,7 +27,7 @@
                                 <a href="{{ route('settings.department.edit', $dept->id) }}" class="text-xs font-black text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug truncate block hover:underline">
                                     {{ $dept->name }}
                                 </a>
-                                <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 truncate leading-tight">{{ $dept->description ?? 'Functional department unit within Loops HR.' }}</p>
+                                <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 truncate leading-tight">{{ $dept->description ?? 'Functional department unit within Crew.' }}</p>
                             </div>
                             <div class="flex items-center gap-0.5 opacity-60 group-hover:opacity-100 transition-opacity shrink-0">
                                 <a href="{{ route('settings.department.edit', $dept->id) }}" class="p-1 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" title="Edit Department & Designations">

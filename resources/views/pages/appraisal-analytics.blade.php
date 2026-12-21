@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => 'Loops HR - Appraisal Analytics & Reports', 'breadcrumb' => 'Appraisal Analytics'])
+@extends('layouts.app', ['title' => 'Crew — Appraisal Analytics', 'breadcrumb' => 'Appraisal Analytics'])
 
 @section('content')
 <div class="space-y-6" x-data="{

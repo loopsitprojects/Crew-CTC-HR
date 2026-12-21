@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => 'Loops HR - Usage Records', 'breadcrumb' => 'Usage Records'])
+@extends('layouts.app', ['title' => 'Crew — Usage Records', 'breadcrumb' => 'Usage Records'])
 
 @section('header_left')
     <div class="h-5 w-px bg-slate-200 dark:bg-white/10 hidden sm:block shrink-0"></div>

@@ -19,30 +19,30 @@
 }
 
 /* =========================================================
-   APPLE HUMAN INTERFACE GUIDELINES (HIG) DESIGN SYSTEM
-   SF Pro Typography Scale, Liquid Glass Materials & Tokens
+   CREW — People, connected. DESIGN SYSTEM
+   Midnight Navy Sidebar, Royal Blue Accents & Plus Jakarta Sans
    ========================================================= */
 
 :root {
-    --apple-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Plus Jakarta Sans", system-ui, sans-serif;
-    --apple-accent: #007AFF;
-    --apple-accent-hover: #0071E3;
-    --apple-accent-active: #0062C4;
-    --apple-canvas: #EEF2F6;
+    --apple-font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --apple-accent: #2563EB;
+    --apple-accent-hover: #1D4ED8;
+    --apple-accent-active: #1E40AF;
+    --apple-canvas: #F3F5FA;
     --apple-surface: #FFFFFF;
     --apple-surface-elevated: #FFFFFF;
-    --apple-surface-secondary: #F1F4F9;
-    --apple-surface-tertiary: #E2E8F0;
-    --apple-separator: rgba(60, 60, 67, 0.12);
-    --apple-hairline: rgba(226, 232, 240, 0.9);
-    --apple-label-primary: #1D1D1F;
-    --apple-label-secondary: #6E6E73;
-    --apple-label-tertiary: #86868B;
-    --apple-glass-bg: rgba(255, 255, 255, 0.92);
-    --apple-glass-border: rgba(226, 232, 240, 0.8);
-    --apple-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-    --apple-shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-    --apple-shadow-lg: 0 12px 32px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+    --apple-surface-secondary: #F8FAFC;
+    --apple-surface-tertiary: #EEF2F8;
+    --apple-separator: #E8ECF4;
+    --apple-hairline: #E8ECF4;
+    --apple-label-primary: #0A1128;
+    --apple-label-secondary: #64748B;
+    --apple-label-tertiary: #94A3B8;
+    --apple-glass-bg: rgba(255, 255, 255, 0.96);
+    --apple-glass-border: #E8ECF4;
+    --apple-shadow-sm: 0 1px 3px rgba(10, 17, 40, 0.04), 0 1px 2px rgba(10, 17, 40, 0.02);
+    --apple-shadow-md: 0 4px 16px -2px rgba(10, 17, 40, 0.06), 0 2px 6px -1px rgba(10, 17, 40, 0.03);
+    --apple-shadow-lg: 0 12px 32px -4px rgba(10, 17, 40, 0.08), 0 4px 12px -2px rgba(10, 17, 40, 0.04);
 }
 
 html.dark {

@@ -1,5 +1,5 @@
 @extends('layouts.app', [
-    'title' => 'Loops HR - ' . $department->name . ' Department',
+    'title' => 'Crew — ' . $department->name . ' Department',
     'breadcrumb' => 'Settings • Organization • ' . $department->name
 ])
 

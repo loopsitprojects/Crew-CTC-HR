@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => 'Loops HR - Performance Appraisal Evaluation', 'breadcrumb' => 'Appraisal Evaluation'])
+@extends('layouts.app', ['title' => 'Crew — Appraisal Evaluation', 'breadcrumb' => 'Appraisal Evaluation'])
 
 @section('content')
 @php

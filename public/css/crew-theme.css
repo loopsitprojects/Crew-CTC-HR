@@ -1,0 +1,718 @@
+/* =========================================================
+   CREW — People, connected. (By Ceylon Talent Connect)
+   Brand & UI Design System Override Layer
+   Works immediately without requiring a Vite rebuild.
+   ========================================================= */
+
+:root {
+    --crew-font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+
+    /* Core Brand Palette */
+    --crew-navy: #0A1128;
+    --crew-navy-soft: #111B3A;
+    --crew-navy-border: rgba(255, 255, 255, 0.08);
+    --crew-blue: #2563EB;
+    --crew-blue-hover: #1D4ED8;
+    --crew-blue-active: #1E40AF;
+    --crew-blue-soft: #EFF6FF;
+    --crew-blue-tint: #DBEAFE;
+
+    /* Brand Gradient (wordmark & tagline accent) */
+    --crew-grad-red: #EF1A2D;
+    --crew-grad-magenta: #D91D72;
+    --crew-grad-violet: #7C2BC2;
+    --crew-grad-blue: #0B57D0;
+    --crew-wordmark-gradient: linear-gradient(90deg, #EF1A2D 0%, #D91D72 36%, #7C2BC2 68%, #2563EB 100%);
+    --crew-tagline-gradient: linear-gradient(90deg, #D91D72 0%, #8B35C9 52%, #3B82F6 100%);
+
+    /* Light Surfaces & Borders */
+    --crew-canvas: #F3F5FA;
+    --crew-surface: #FFFFFF;
+    --crew-surface-subtle: #F8FAFC;
+    --crew-surface-muted: #EEF2F8;
+    --crew-border: #E8ECF4;
+    --crew-border-strong: #D8DEE9;
+
+    /* Typography */
+    --crew-text: #0A1128;
+    --crew-text-secondary: #475569;
+    --crew-text-muted: #64748B;
+
+    /* Semantic Status Colors */
+    --crew-success-bg: #E6F9EE;
+    --crew-success-text: #15803D;
+    --crew-warning-bg: #FEF3C7;
+    --crew-warning-text: #B45309;
+    --crew-danger-bg: #FEE2E2;
+    --crew-danger-text: #DC2626;
+    --crew-info-bg: #E0ECFF;
+    --crew-info-text: #1D4ED8;
+    --crew-purple-bg: #F3E8FF;
+    --crew-purple-text: #7E22CE;
+
+    /* Elevation */
+    --crew-shadow-card: 0 1px 3px rgba(10, 17, 40, 0.04), 0 1px 2px rgba(10, 17, 40, 0.02);
+    --crew-shadow-card-hover: 0 6px 18px -4px rgba(10, 17, 40, 0.07);
+    --crew-shadow-auth: 0 20px 50px -18px rgba(10, 17, 40, 0.12), 0 2px 8px rgba(10, 17, 40, 0.04);
+
+    /* Align legacy --apple-* tokens to Crew system */
+    --apple-font-family: var(--crew-font-family);
+    --apple-accent: var(--crew-blue);
+    --apple-accent-hover: var(--crew-blue-hover);
+    --apple-accent-active: var(--crew-blue-active);
+    --apple-canvas: var(--crew-canvas);
+    --apple-surface: var(--crew-surface);
+    --apple-surface-elevated: var(--crew-surface);
+    --apple-surface-secondary: var(--crew-surface-subtle);
+    --apple-surface-tertiary: var(--crew-surface-muted);
+    --apple-separator: var(--crew-border);
+    --apple-hairline: var(--crew-border);
+    --apple-label-primary: var(--crew-text);
+    --apple-label-secondary: var(--crew-text-muted);
+}
+
+html.dark {
+    --crew-canvas: #070D1E;
+    --crew-surface: #0E162B;
+    --crew-surface-subtle: #131E38;
+    --crew-surface-muted: #182544;
+    --crew-border: rgba(255, 255, 255, 0.08);
+    --crew-border-strong: rgba(255, 255, 255, 0.14);
+    --crew-text: #F8FAFC;
+    --crew-text-secondary: #CBD5E1;
+    --crew-text-muted: #94A3B8;
+
+    --apple-canvas: var(--crew-canvas);
+    --apple-surface: var(--crew-surface);
+    --apple-surface-elevated: var(--crew-surface-subtle);
+    --apple-surface-secondary: var(--crew-surface-subtle);
+    --apple-surface-tertiary: var(--crew-surface-muted);
+    --apple-separator: var(--crew-border);
+    --apple-hairline: var(--crew-border);
+    --apple-label-primary: var(--crew-text);
+    --apple-label-secondary: var(--crew-text-muted);
+    background-color: var(--crew-canvas);
+}
+
+/* =========================================================
+   Base Typography & Canvas
+   ========================================================= */
+html {
+    background-color: var(--crew-canvas);
+}
+
+body {
+    font-family: var(--crew-font-family) !important;
+    background-color: var(--crew-canvas) !important;
+    color: var(--crew-text);
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html.dark body {
+    background-color: var(--crew-canvas) !important;
+    color: var(--crew-text);
+}
+
+/* =========================================================
+   Crew Wordmark & Tagline
+   ========================================================= */
+.crew-wordmark {
+    font-family: var(--crew-font-family);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.92;
+    background: var(--crew-wordmark-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    display: inline-block;
+}
+
+.crew-tagline {
+    font-family: var(--crew-font-family);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    margin-top: 3px;
+    white-space: nowrap;
+}
+
+.crew-tagline-dark .crew-tagline-lead {
+    color: #FFFFFF;
+}
+
+.crew-tagline-light .crew-tagline-lead {
+    color: #0A1128;
+}
+
+.crew-tagline-accent {
+    background: var(--crew-tagline-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* =========================================================
+   Sidebar & Top Header Shell
+   ========================================================= */
+.crew-sidebar {
+    background-color: var(--crew-navy) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: none !important;
+}
+
+.crew-sidebar-brand {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.crew-nav-group-btn {
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.crew-nav-group-btn.is-active {
+    background-color: var(--crew-blue) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.28);
+}
+
+.crew-nav-group-btn:not(.is-active) {
+    color: #CBD5E1;
+}
+
+.crew-nav-group-btn:not(.is-active):hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #FFFFFF;
+}
+
+.crew-nav-sublink {
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.crew-nav-sublink.is-active {
+    background-color: rgba(37, 99, 235, 0.18);
+    color: #FFFFFF !important;
+    font-weight: 600;
+}
+
+.crew-nav-sublink:not(.is-active) {
+    color: #94A3B8;
+}
+
+.crew-nav-sublink:not(.is-active):hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #FFFFFF;
+}
+
+.crew-header {
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid var(--crew-border) !important;
+    box-shadow: none !important;
+}
+
+html.dark .crew-header {
+    background-color: #0B1226 !important;
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.crew-tz-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background-color: var(--crew-surface-subtle);
+    border: 1px solid var(--crew-border);
+    color: var(--crew-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+html.dark .crew-tz-pill {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+    color: #CBD5E1;
+}
+
+/* =========================================================
+   Clean Crew Cards, Buttons, Tables & Controls
+   ========================================================= */
+.apple-card,
+.card-surface,
+.crew-card {
+    background-color: var(--crew-surface) !important;
+    border: 1px solid var(--crew-border) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--crew-shadow-card) !important;
+}
+
+.crew-card-alert {
+    background-color: var(--crew-surface) !important;
+    border: 1px solid #FDE68A !important;
+    border-radius: 16px !important;
+    box-shadow: var(--crew-shadow-card) !important;
+}
+
+html.dark .crew-card-alert {
+    border-color: rgba(245, 158, 11, 0.35) !important;
+}
+
+.crew-info-banner {
+    background-color: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1E3A8A;
+    border-radius: 12px;
+}
+
+/* Primary & Secondary Buttons — crisp flat Crew blue (matches PDF) */
+.btn-primary,
+.apple-btn-primary,
+.crew-btn-primary {
+    background: var(--crew-blue) !important;
+    color: #FFFFFF !important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.18) !important;
+    font-weight: 600 !important;
+    transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease !important;
+}
+
+.btn-primary:hover:not(:disabled),
+.apple-btn-primary:hover:not(:disabled),
+.crew-btn-primary:hover:not(:disabled) {
+    background: var(--crew-blue-hover) !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+    transform: translateY(-0.5px);
+}
+
+.btn-primary:active:not(:disabled),
+.apple-btn-primary:active:not(:disabled),
+.crew-btn-primary:active:not(:disabled) {
+    background: var(--crew-blue-active) !important;
+    transform: scale(0.985);
+}
+
+.btn-secondary,
+.apple-btn-secondary,
+.crew-btn-secondary {
+    background: var(--crew-surface) !important;
+    color: var(--crew-text) !important;
+    border: 1px solid var(--crew-border-strong) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 1px 2px rgba(10, 17, 40, 0.03) !important;
+    font-weight: 600 !important;
+}
+
+.btn-secondary:hover:not(:disabled),
+.apple-btn-secondary:hover:not(:disabled),
+.crew-btn-secondary:hover:not(:disabled) {
+    background: var(--crew-surface-subtle) !important;
+    border-color: #CBD5E1 !important;
+}
+
+html.dark .btn-secondary,
+html.dark .apple-btn-secondary,
+html.dark .crew-btn-secondary {
+    background: #131E38 !important;
+    color: #F1F5F9 !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Global Tables Polish */
+main table thead th {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--crew-text-muted);
+    letter-spacing: 0.01em;
+    border-bottom: 1px solid var(--crew-border);
+}
+
+main table tbody tr {
+    border-bottom: 1px solid #F1F5F9;
+    transition: background-color 120ms ease;
+}
+
+html.dark main table tbody tr {
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+main table tbody tr:hover {
+    background-color: #F8FAFC;
+}
+
+html.dark main table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Semantic Status Pills */
+.crew-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.crew-pill-success { background: var(--crew-success-bg); color: var(--crew-success-text); }
+.crew-pill-warning { background: var(--crew-warning-bg); color: var(--crew-warning-text); }
+.crew-pill-danger  { background: var(--crew-danger-bg);  color: var(--crew-danger-text); }
+.crew-pill-info    { background: var(--crew-info-bg);    color: var(--crew-info-text); }
+.crew-pill-purple  { background: var(--crew-purple-bg);  color: var(--crew-purple-text); }
+
+/* Focus Rings */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--crew-blue) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+}
+
+/* Custom Checkbox Accent */
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+    accent-color: var(--crew-blue);
+}
+
+/* =========================================================
+   Split-Screen Auth Layout (Page 1 & 2 of Crew Brand PDF)
+   ========================================================= */
+.crew-auth-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+    background-color: #F9F9FC;
+}
+
+@media (min-width: 1024px) {
+    .crew-auth-shell {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.crew-auth-hero {
+    background-color: var(--crew-navy);
+    background-image:
+        radial-gradient(600px circle at 12% 8%, rgba(217, 29, 114, 0.12), transparent 60%),
+        radial-gradient(500px circle at 85% 92%, rgba(37, 99, 235, 0.14), transparent 60%);
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+}
+
+.crew-auth-panel {
+    background-color: #FBFBFD;
+    background-image:
+        radial-gradient(720px circle at 30% 95%, rgba(167, 139, 250, 0.14), transparent 62%),
+        radial-gradient(540px circle at 85% 20%, rgba(191, 219, 254, 0.12), transparent 55%);
+    position: relative;
+}
+
+html.dark .crew-auth-panel {
+    background-color: #070D1E;
+    background-image:
+        radial-gradient(720px circle at 30% 95%, rgba(124, 58, 237, 0.14), transparent 62%),
+        radial-gradient(540px circle at 85% 20%, rgba(37, 99, 235, 0.12), transparent 55%);
+}
+
+.crew-auth-card {
+    background: #FFFFFF;
+    border: 1px solid #ECEEF5;
+    border-radius: 18px;
+    box-shadow: var(--crew-shadow-auth);
+}
+
+html.dark .crew-auth-card {
+    background: #0E162B;
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+}
+
+/* Override dark background helpers to align with Midnight Navy */
+html.dark .bg-white {
+    background-color: #0E162B;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .dark\:bg-\[\#070B14\],
+html.dark .dark\:bg-\[\#070b14\] {
+    background-color: #070D1E !important;
+}
+
+html.dark .dark\:bg-\[\#111927\],
+html.dark .dark\:bg-\[\#111827\] {
+    background-color: #0E162B !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 9999px;
+}
+.crew-sidebar ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+}
+html.dark ::-webkit-scrollbar-thumb {
+    background: #334155;
+}
+
+/* Keep print views untouched */
+@media print {
+    body {
+        background: #FFFFFF !important;
+    }
+}
+
+/* =========================================================
+   Semantic Layout & Typography Utilities (Zero Build Needed)
+   ========================================================= */
+.crew-wordmark-sm { font-size: 26px; }
+.crew-wordmark-md { font-size: 31px; }
+.crew-wordmark-lg { font-size: 40px; }
+
+.crew-tagline-sm { font-size: 10.5px; }
+.crew-tagline-md { font-size: 11px; }
+.crew-tagline-lg { font-size: 13px; }
+
+.crew-sidebar-header {
+    height: 72px;
+}
+
+.crew-sidebar-collapsed {
+    width: 68px !important;
+}
+
+.crew-sidebar-expanded {
+    width: 240px !important;
+}
+
+.crew-page-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--crew-text);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+@media (min-width: 640px) {
+    .crew-page-title {
+        font-size: 21px;
+    }
+}
+
+.crew-avatar-initials {
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    background-color: var(--crew-blue);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.crew-user-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--crew-text);
+}
+
+.crew-user-role {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--crew-text-muted);
+}
+
+.crew-auth-wrap {
+    width: 100%;
+    max-width: 420px;
+}
+
+.crew-auth-headline {
+    font-size: 38px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+}
+
+@media (min-width: 1280px) {
+    .crew-auth-headline {
+        font-size: 42px;
+    }
+}
+
+.crew-auth-bullet {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #CBD5E1;
+}
+
+.crew-auth-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    border: 1px solid rgba(96, 165, 250, 0.6);
+    background-color: rgba(59, 130, 246, 0.12);
+    color: #60A5FA;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.crew-auth-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--crew-text);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+
+.crew-auth-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--crew-text);
+}
+
+.crew-auth-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--crew-blue);
+}
+
+.crew-auth-link:hover {
+    color: var(--crew-blue-hover);
+    text-decoration: underline;
+}
+
+html.dark .crew-auth-link {
+    color: #60A5FA;
+}
+
+.crew-auth-sso {
+    width: 100%;
+    padding: 10px 16px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    color: #0A1128;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 150ms ease, border-color 150ms ease;
+    cursor: pointer;
+}
+
+.crew-auth-sso:hover {
+    background-color: #F8FAFC;
+    border-color: #CBD5E1;
+}
+
+html.dark .crew-auth-sso {
+    background-color: #131E38;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #F1F5F9;
+}
+
+html.dark .crew-auth-sso:hover {
+    background-color: #182544;
+}
+
+.crew-auth-input {
+    width: 100%;
+    padding: 10px 14px;
+    background-color: #FFFFFF;
+    border: 1px solid #D8DEE9;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #0A1128;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.crew-auth-input::placeholder {
+    color: #94A3B8;
+}
+
+html.dark .crew-auth-input {
+    background-color: #131E38;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #F1F5F9;
+}
+
+.crew-auth-checkbox {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid #CBD5E1;
+    accent-color: var(--crew-blue);
+    cursor: pointer;
+}
+
+.crew-auth-toggle-btn {
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--crew-border);
+    color: #475569;
+    border-radius: 10px;
+    padding: 8px;
+}
+
+html.dark .crew-auth-toggle-btn {
+    background-color: #0E162B;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #CBD5E1;
+}
+
+.crew-demo-card {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--crew-border);
+    background-color: var(--crew-surface-subtle);
+    text-align: left;
+    transition: border-color 150ms ease, background-color 150ms ease;
+    cursor: pointer;
+}
+
+.crew-demo-card.is-selected {
+    border-color: var(--crew-blue);
+    background-color: rgba(37, 99, 235, 0.08);
+}
+
+.crew-divider {
+    border-color: var(--crew-border);
+}
+
+.crew-sidebar-divider {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
