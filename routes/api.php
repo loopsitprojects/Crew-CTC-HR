@@ -14,6 +14,7 @@ Route::get('/holidays', function (\Illuminate\Http\Request $request) {
 
     return response()->json([
         'status' => 'ok',
-        'data' => $query->get(['id', 'name', 'date', 'type']),
+        // The holidays table stores the holiday name in `title`; external systems read it as `name`.
+        'data' => $query->get(['id', 'title as name', 'date', 'type']),
     ]);
 });
