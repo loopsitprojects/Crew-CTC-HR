@@ -152,468 +152,353 @@
     };
 @endphp
 
-            <!-- Prominent Grouped Navigation Links -->
-            <nav class="p-2.5 space-y-3">
-                <!-- Group 1: LEAVE MANAGEMENT SUITE -->
+            <!-- Clean Grouped Navigation Links (Crew Design System) -->
+            <nav class="crew-sidebar-nav">
+                <!-- Group 1: Leave Management -->
                 @if(($isModuleActive('Leave') && $canAccess('Leave')) || $canAccess('Approvals') || $canAccess('Analytics'))
                 @php $isLeaveActive = request()->routeIs('dashboard', 'leave.*', 'my-leaves.*', 'my-usage-records.*', 'attendance.*', 'approvals.index', 'analytics.index'); @endphp
                 <div>
-                    <button type="button" 
-                            @click="toggleModule('leave')" 
+                    <button type="button"
+                            @click="toggleModule('leave')"
                             title="Leave Management"
-                            :class="{ 'justify-center': sidebarCollapsed }"
-                            class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl transition-all text-left group cursor-pointer mb-1 {{ $isLeaveActive ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="calendar" class="w-4 h-4 shrink-0 {{ $isLeaveActive ? 'text-white' : 'text-blue-400' }}"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="text-[11px] font-bold uppercase tracking-wider {{ $isLeaveActive ? 'text-white' : 'text-slate-300' }}">Leave Management</span>
-                        </div>
-                        <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 {{ $isLeaveActive ? 'text-white' : 'text-slate-400' }}" :class="openModules.leave ? 'rotate-180' : ''"></i>
+                            :class="{ 'is-centered': sidebarCollapsed, 'is-collapsed-active': sidebarCollapsed && {{ $isLeaveActive ? 'true' : 'false' }} }"
+                            class="crew-nav-group-header {{ $isLeaveActive ? 'has-active' : '' }}">
+                        <span class="flex items-center gap-2.5 min-w-0">
+                            <i data-lucide="calendar" class="w-4 h-4 shrink-0"></i>
+                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Leave Management</span>
+                        </span>
+                        <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="crew-nav-chevron" :class="openModules.leave ? 'rotate-180' : ''"></i>
                     </button>
-                    <div x-show="openModules.leave" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l border-white/[0.08] ml-3.5 mt-1'">
+                    <div x-show="openModules.leave" x-collapse x-cloak :class="sidebarCollapsed ? 'crew-nav-sublist is-collapsed' : 'crew-nav-sublist'">
                         @if($isModuleActive('Leave') && $canAccess('Leave'))
-                        <a href="{{ route('dashboard') }}" 
-                            title="Leave Dashboard"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('dashboard', 'leave.dashboard') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5 shrink-0 text-blue-400"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Leave Dashboard</span>
-                            @if(request()->routeIs('dashboard', 'leave.dashboard'))
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
+                        <a href="{{ route('dashboard') }}"
+                           title="Dashboard"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('dashboard', 'leave.dashboard') ? 'is-active' : '' }}">
+                            <i data-lucide="layout-grid"></i>
+                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Dashboard</span>
                         </a>
-                        <a href="{{ route('my-usage-records.index') }}" 
-                            title="My Usage Records"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('my-usage-records.*') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="history" class="w-3.5 h-3.5 shrink-0 text-blue-400"></i>
+                        <a href="{{ route('my-usage-records.index') }}"
+                           title="My Usage Records"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('my-usage-records.*') ? 'is-active' : '' }}">
+                            <i data-lucide="history"></i>
                             <span x-show="!sidebarCollapsed" x-cloak class="truncate">My Usage Records</span>
-                            @if(request()->routeIs('my-usage-records.*'))
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
                         </a>
                         @endif
 
                         @if($isModuleActive('Attendance') && $canAccess('Attendance'))
-                        <a href="{{ route('attendance.index') }}" 
-                            title="Attendance Tracking"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('attendance.*') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0 text-indigo-400 dark:text-cyan-400"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Attendance Tracking</span>
-                            @if(request()->routeIs('attendance.*'))
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
+                        <a href="{{ route('attendance.index') }}"
+                           title="Time & Attendance"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('attendance.*') ? 'is-active' : '' }}">
+                            <i data-lucide="clock"></i>
+                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Time &amp; Attendance</span>
                         </a>
                         @endif
 
                         @if($isModuleActive('Approvals') && $canAccess('Approvals'))
-                        <a href="{{ route('approvals.index') }}" 
-                            title="Leave Approvals"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('approvals.index') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="check-square" class="w-3.5 h-3.5 shrink-0 text-blue-400"></i>
+                        <a href="{{ route('approvals.index') }}"
+                           title="Leave Approvals"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('approvals.index') ? 'is-active' : '' }}">
+                            <i data-lucide="check-square"></i>
                             <span x-show="!sidebarCollapsed" x-cloak class="truncate">Leave Approvals</span>
-                            @if(request()->routeIs('approvals.index'))
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
                         </a>
                         @endif
 
                         @if($isModuleActive('Analytics') && $canAccess('Analytics'))
-                        <a href="{{ route('analytics.index') }}" 
-                            title="Leave Analytics"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('analytics.index') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 shrink-0 text-blue-400"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Reports & Analytics</span>
-                            @if(request()->routeIs('analytics.index'))
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
+                        <a href="{{ route('analytics.index') }}"
+                           title="Reports & Analytics"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('analytics.index') ? 'is-active' : '' }}">
+                            <i data-lucide="bar-chart-2"></i>
+                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Reports &amp; Analytics</span>
                         </a>
                         @endif
                     </div>
                 </div>
-                <div class="crew-sidebar-divider mx-2 my-1.5"></div>
                 @endif
 
-                <!-- Group 2: EMPLOYEES & WORKFORCE SUITE -->
+                <!-- Group 2: Employees & Workforce -->
                 @if($isModuleActive('Employee') && $canAccess('Employee'))
-                @php $isEmployeesActive = request()->routeIs('employee.*', 'attendance.*'); @endphp
+                @php $isEmployeesActive = request()->routeIs('employee.*', 'departments.*', 'designations.*', 'settings.department.*'); @endphp
                 <div>
-                    <button type="button" 
-                            @click="toggleModule('employees')" 
+                    <button type="button"
+                            @click="toggleModule('employees')"
                             title="Employees & Workforce"
-                            :class="{ 'justify-center': sidebarCollapsed }"
-                            class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl transition-all text-left group cursor-pointer mb-1 {{ $isEmployeesActive ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="users" class="w-4 h-4 shrink-0 {{ $isEmployeesActive ? 'text-white' : 'text-indigo-400 dark:text-cyan-400' }}"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="text-[11px] font-bold uppercase tracking-wider {{ $isEmployeesActive ? 'text-white' : 'text-slate-300' }}">Employees & Workforce</span>
-                        </div>
-                        <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 {{ $isEmployeesActive ? 'text-white' : 'text-slate-400' }}" :class="openModules.employees ? 'rotate-180' : ''"></i>
+                            :class="{ 'is-centered': sidebarCollapsed, 'is-collapsed-active': sidebarCollapsed && {{ $isEmployeesActive ? 'true' : 'false' }} }"
+                            class="crew-nav-group-header {{ $isEmployeesActive ? 'has-active' : '' }}">
+                        <span class="flex items-center gap-2.5 min-w-0">
+                            <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Employees</span>
+                        </span>
+                        <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="crew-nav-chevron" :class="openModules.employees ? 'rotate-180' : ''"></i>
                     </button>
-                    <div x-show="openModules.employees" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l border-white/[0.08] ml-3.5 mt-1'">
-                        @if($isModuleActive('Employee') && $canAccess('Employee'))
-                        <a href="{{ route('employee.index') }}" 
-                            title="Employee Directory"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('employee.*') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="contact" class="w-3.5 h-3.5 shrink-0 text-indigo-400 dark:text-cyan-400"></i>
+                    <div x-show="openModules.employees" x-collapse x-cloak :class="sidebarCollapsed ? 'crew-nav-sublist is-collapsed' : 'crew-nav-sublist'">
+                        <a href="{{ route('employee.index') }}"
+                           title="Employee Directory"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('employee.*') ? 'is-active' : '' }}">
+                            <i data-lucide="contact"></i>
                             <span x-show="!sidebarCollapsed" x-cloak class="truncate">Employee Directory</span>
-                            @if(request()->routeIs('employee.*'))
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
                         </a>
-                        <a href="{{ route('departments.index') }}" 
-                            title="Departments"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('departments.*', 'settings.department.*') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 text-sky-400"></i>
+                        <a href="{{ route('departments.index') }}"
+                           title="Departments"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('departments.*', 'settings.department.*') ? 'is-active' : '' }}">
+                            <i data-lucide="building-2"></i>
                             <span x-show="!sidebarCollapsed" x-cloak class="truncate">Departments</span>
-                            @if(request()->routeIs('departments.*', 'settings.department.*'))
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
                         </a>
-                        <a href="{{ route('designations.index') }}" 
-                            title="Designations"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('designations.*') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="briefcase" class="w-3.5 h-3.5 shrink-0 text-indigo-400 dark:text-cyan-400"></i>
+                        <a href="{{ route('designations.index') }}"
+                           title="Designations"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('designations.*') ? 'is-active' : '' }}">
+                            <i data-lucide="briefcase"></i>
                             <span x-show="!sidebarCollapsed" x-cloak class="truncate">Designations</span>
-                            @if(request()->routeIs('designations.*'))
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
                         </a>
-                        @endif
                     </div>
                 </div>
-                <div class="crew-sidebar-divider mx-2 my-1.5"></div>
                 @endif
 
-                <!-- Group 3: PAYROLL & PAYSLIPS SUITE -->
+                <!-- Group 3: Payroll -->
                 @if($isModuleActive('Payroll') && $canAccess('Payroll'))
                 @php $isPayrollActive = request()->routeIs('payroll.*'); @endphp
                 <div>
-                    <button type="button" 
-                            @click="toggleModule('payroll')" 
+                    <button type="button"
+                            @click="toggleModule('payroll')"
                             title="Payroll & Payslips"
-                            :class="{ 'justify-center': sidebarCollapsed }"
-                            class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl transition-all text-left group cursor-pointer mb-1 {{ $isPayrollActive ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="file-text" class="w-4 h-4 shrink-0 {{ $isPayrollActive ? 'text-white' : 'text-blue-400' }}"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="text-[11px] font-bold uppercase tracking-wider {{ $isPayrollActive ? 'text-white' : 'text-slate-300' }}">Payroll & Payslips</span>
-                        </div>
-                        <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 {{ $isPayrollActive ? 'text-white' : 'text-slate-400' }}" :class="openModules.payroll ? 'rotate-180' : ''"></i>
+                            :class="{ 'is-centered': sidebarCollapsed, 'is-collapsed-active': sidebarCollapsed && {{ $isPayrollActive ? 'true' : 'false' }} }"
+                            class="crew-nav-group-header {{ $isPayrollActive ? 'has-active' : '' }}">
+                        <span class="flex items-center gap-2.5 min-w-0">
+                            <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Payroll</span>
+                        </span>
+                        <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="crew-nav-chevron" :class="openModules.payroll ? 'rotate-180' : ''"></i>
                     </button>
-                    <div x-show="openModules.payroll" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l border-white/[0.08] ml-3.5 mt-1'">
+                    <div x-show="openModules.payroll" x-collapse x-cloak :class="sidebarCollapsed ? 'crew-nav-sublist is-collapsed' : 'crew-nav-sublist'">
                         @if($normalizedRole !== 'Employee')
-                        <a href="{{ route('payroll.index') }}" 
-                            title="Monthly Payroll Master Register"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('payroll.index') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0 text-blue-400"></i>
+                        <a href="{{ route('payroll.index') }}"
+                           title="Payroll Master"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('payroll.index') ? 'is-active' : '' }}">
+                            <i data-lucide="file-text"></i>
                             <span x-show="!sidebarCollapsed" x-cloak class="truncate">Payroll Master</span>
-                            @if(request()->routeIs('payroll.index'))
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
                         </a>
                         @endif
-
-                        <a href="{{ route('payroll.my_payslips') }}" 
-                            title="My Monthly Payslips"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('payroll.my_payslips') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="receipt" class="w-3.5 h-3.5 shrink-0 text-blue-400"></i>
+                        <a href="{{ route('payroll.my_payslips') }}"
+                           title="My Payslips"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('payroll.my_payslips') ? 'is-active' : '' }}">
+                            <i data-lucide="receipt"></i>
                             <span x-show="!sidebarCollapsed" x-cloak class="truncate">My Payslips</span>
-                            @if(request()->routeIs('payroll.my_payslips'))
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
                         </a>
-
-                        <a href="{{ route('payroll.advances.index') }}" 
-                            title="Salary Advances & Applications"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('payroll.advances.*') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="hand-coins" class="w-3.5 h-3.5 shrink-0 text-blue-400"></i>
+                        <a href="{{ route('payroll.advances.index') }}"
+                           title="Salary Advances"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('payroll.advances.*') ? 'is-active' : '' }}">
+                            <i data-lucide="hand-coins"></i>
                             <span x-show="!sidebarCollapsed" x-cloak class="truncate">Salary Advances</span>
-                            @if(request()->routeIs('payroll.advances.*'))
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
                         </a>
-
-                        <a href="{{ route('payroll.overtime.index') }}" 
-                            title="Overtime Claims & Tracking"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('payroll.overtime.*') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0 text-blue-400"></i>
+                        <a href="{{ route('payroll.overtime.index') }}"
+                           title="Overtime"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('payroll.overtime.*') ? 'is-active' : '' }}">
+                            <i data-lucide="clock"></i>
                             <span x-show="!sidebarCollapsed" x-cloak class="truncate">Overtime</span>
-                            @if(request()->routeIs('payroll.overtime.*'))
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
                         </a>
-
-                        <a href="{{ route('payroll.loans.index') }}" 
-                            title="Staff Loans & EMI Schedules"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('payroll.loans.*') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="landmark" class="w-3.5 h-3.5 shrink-0 text-blue-400"></i>
+                        <a href="{{ route('payroll.loans.index') }}"
+                           title="Loan Management"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('payroll.loans.*') ? 'is-active' : '' }}">
+                            <i data-lucide="landmark"></i>
                             <span x-show="!sidebarCollapsed" x-cloak class="truncate">Loan Management</span>
-                            @if(request()->routeIs('payroll.loans.*'))
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
                         </a>
                     </div>
                 </div>
-                <div class="crew-sidebar-divider mx-2 my-1.5"></div>
                 @endif
 
-                <!-- Group 4: RECRUITMENT ATS SUITE -->
+                <!-- Group 4: Recruitment -->
                 @if($isModuleActive('Recruitment') && $canAccess('Recruitment'))
                 @php $isRecruitmentActive = request()->routeIs('recruitment.*'); @endphp
                 <div>
-                    <button type="button" 
-                            @click="toggleModule('recruitment')" 
-                            title="Recruitment (ATS)"
-                            :class="{ 'justify-center': sidebarCollapsed }"
-                            class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl transition-all text-left group cursor-pointer mb-1 {{ $isRecruitmentActive ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="briefcase" class="w-4 h-4 shrink-0 {{ $isRecruitmentActive ? 'text-white' : 'text-purple-400 dark:text-fuchsia-400' }}"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="text-[11px] font-bold uppercase tracking-wider {{ $isRecruitmentActive ? 'text-white' : 'text-slate-300' }}">Recruitment (ATS)</span>
-                        </div>
-                        <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 {{ $isRecruitmentActive ? 'text-white' : 'text-slate-400' }}" :class="openModules.recruitment ? 'rotate-180' : ''"></i>
-                    </button>
-                    <div x-show="openModules.recruitment" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l border-white/[0.08] ml-3.5 mt-1'">
-                        <a href="{{ route('recruitment.index') }}" 
-                            title="Recruitment ATS"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('recruitment.*') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="briefcase" class="w-3.5 h-3.5 shrink-0 text-purple-400 dark:text-fuchsia-400"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Recruitment (ATS)</span>
-                            @if(request()->routeIs('recruitment.*'))
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
-                        </a>
-                    </div>
+                    <a href="{{ route('recruitment.index') }}"
+                       title="Recruitment"
+                       :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                       class="crew-nav-item {{ $isRecruitmentActive ? 'is-active' : '' }}">
+                        <i data-lucide="user-plus"></i>
+                        <span x-show="!sidebarCollapsed" x-cloak class="truncate">Recruitment</span>
+                    </a>
                 </div>
-                <div class="crew-sidebar-divider mx-2 my-1.5"></div>
                 @endif
 
-                <!-- Group 5: PERFORMANCE MANAGEMENT SUITE -->
+                <!-- Group 5: Performance -->
                 @if($isModuleActive('Performance') && $canAccess('Performance'))
                 @php $isPerformanceActive = request()->routeIs('appraisal.*'); @endphp
                 <div>
-                    <button type="button" 
-                            @click="toggleModule('performance')" 
+                    <button type="button"
+                            @click="toggleModule('performance')"
                             title="Performance"
-                            :class="{ 'justify-center': sidebarCollapsed }"
-                            class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl transition-all text-left group cursor-pointer mb-1 {{ $isPerformanceActive ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="award" class="w-4 h-4 shrink-0 {{ $isPerformanceActive ? 'text-white' : 'text-amber-400 dark:text-yellow-400' }}"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="text-[11px] font-bold uppercase tracking-wider {{ $isPerformanceActive ? 'text-white' : 'text-slate-300' }}">Performance</span>
-                        </div>
-                        <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 {{ $isPerformanceActive ? 'text-white' : 'text-slate-400' }}" :class="openModules.performance ? 'rotate-180' : ''"></i>
+                            :class="{ 'is-centered': sidebarCollapsed, 'is-collapsed-active': sidebarCollapsed && {{ $isPerformanceActive ? 'true' : 'false' }} }"
+                            class="crew-nav-group-header {{ $isPerformanceActive ? 'has-active' : '' }}">
+                        <span class="flex items-center gap-2.5 min-w-0">
+                            <i data-lucide="award" class="w-4 h-4 shrink-0"></i>
+                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Performance</span>
+                        </span>
+                        <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="crew-nav-chevron" :class="openModules.performance ? 'rotate-180' : ''"></i>
                     </button>
-                    <div x-show="openModules.performance" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l border-white/[0.08] ml-3.5 mt-1'">
+                    <div x-show="openModules.performance" x-collapse x-cloak :class="sidebarCollapsed ? 'crew-nav-sublist is-collapsed' : 'crew-nav-sublist'">
                         @if($normalizedRole === 'Employee')
-                            <a href="{{ route('appraisal.index') }}" 
-                                title="Evaluation Form"
-                                :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                                class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('appraisal.index', 'appraisal.show') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                                <i data-lucide="clipboard-check" class="w-3.5 h-3.5 shrink-0 text-amber-400 dark:text-yellow-400"></i>
+                            <a href="{{ route('appraisal.index') }}"
+                               title="Evaluation Form"
+                               :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                               class="crew-nav-item {{ request()->routeIs('appraisal.index', 'appraisal.show') ? 'is-active' : '' }}">
+                                <i data-lucide="clipboard-check"></i>
                                 <span x-show="!sidebarCollapsed" x-cloak class="truncate">Evaluation Form</span>
-                                @if(request()->routeIs('appraisal.index', 'appraisal.show'))
-                                    <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                                @endif
                             </a>
-                            <a href="{{ route('appraisal.change-requests.index') }}" 
-                                title="Changes Requested"
-                                :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                                class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('appraisal.change-requests.*') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                                <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0 text-rose-400"></i>
+                            <a href="{{ route('appraisal.change-requests.index') }}"
+                               title="Changes Requested"
+                               :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                               class="crew-nav-item {{ request()->routeIs('appraisal.change-requests.*') ? 'is-active' : '' }}">
+                                <i data-lucide="clock"></i>
                                 <span x-show="!sidebarCollapsed" x-cloak class="truncate">Changes Requested</span>
-                                @if(request()->routeIs('appraisal.change-requests.*'))
-                                    <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                                @endif
                             </a>
                         @else
-                            <a href="{{ route('appraisal.index') }}" 
-                                title="Appraisals"
-                                :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                                class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('appraisal.index', 'appraisal.show') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                                <i data-lucide="award" class="w-3.5 h-3.5 shrink-0 text-amber-400 dark:text-yellow-400"></i>
+                            <a href="{{ route('appraisal.index') }}"
+                               title="Appraisals"
+                               :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                               class="crew-nav-item {{ request()->routeIs('appraisal.index', 'appraisal.show') ? 'is-active' : '' }}">
+                                <i data-lucide="award"></i>
                                 <span x-show="!sidebarCollapsed" x-cloak class="truncate">Appraisals</span>
-                                @if(request()->routeIs('appraisal.index', 'appraisal.show'))
-                                    <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                                @endif
                             </a>
                             @if(in_array($normalizedRole, ['Super Admin', 'HR Lead']))
-                                <a href="{{ route('appraisal.templates.index') }}" 
-                                    title="Appraisal Templates"
-                                    :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                                    class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('appraisal.templates.*') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                                    <i data-lucide="sliders" class="w-3.5 h-3.5 shrink-0 text-blue-400"></i>
-                                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">Appraisal Templates</span>
-                                    @if(request()->routeIs('appraisal.templates.*'))
-                                        <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                                    @endif
+                                <a href="{{ route('appraisal.templates.index') }}"
+                                   title="Appraisal Templates"
+                                   :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                                   class="crew-nav-item {{ request()->routeIs('appraisal.templates.*') ? 'is-active' : '' }}">
+                                    <i data-lucide="sliders"></i>
+                                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">KPI Templates</span>
                                 </a>
                             @endif
-                            <a href="{{ route('appraisal.change-requests.index') }}" 
-                                title="Change Requests"
-                                :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                                class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('appraisal.change-requests.*') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                                <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0 text-rose-400"></i>
+                            <a href="{{ route('appraisal.change-requests.index') }}"
+                               title="Change Requests"
+                               :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                               class="crew-nav-item {{ request()->routeIs('appraisal.change-requests.*') ? 'is-active' : '' }}">
+                                <i data-lucide="lock"></i>
                                 <span x-show="!sidebarCollapsed" x-cloak class="truncate">Change Requests</span>
-                                @if(request()->routeIs('appraisal.change-requests.*'))
-                                    <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                                @endif
                             </a>
-                            <a href="{{ route('appraisal.analytics') }}" 
-                                title="Analytics & Reports"
-                                :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                                class="flex items-center font-semibold transition-all duration-200 {{ request()->routeIs('appraisal.analytics') ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                                <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 shrink-0 text-emerald-400"></i>
+                            <a href="{{ route('appraisal.analytics') }}"
+                               title="Appraisal Analytics"
+                               :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                               class="crew-nav-item {{ request()->routeIs('appraisal.analytics') ? 'is-active' : '' }}">
+                                <i data-lucide="bar-chart-2"></i>
                                 <span x-show="!sidebarCollapsed" x-cloak class="truncate">Appraisal Analytics</span>
-                                @if(request()->routeIs('appraisal.analytics'))
-                                    <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                                @endif
                             </a>
                         @endif
                     </div>
                 </div>
                 @endif
-
-                <div class="crew-sidebar-divider mx-2 my-1.5"></div>
-
-                <!-- Group 6: SYSTEM & MODULE SETTINGS SUITE -->
-                @php 
-                    $isSettingsActive = request()->routeIs('settings.*'); 
-                    $currSettingsModule = request()->route('module') ?? request()->query('module', ($normalizedRole === 'Employee' ? 'profile' : 'organization'));
-                    $isSettingsAdminOrHr = in_array($normalizedRole, ['HR Lead', 'Super Admin']);
-                    $isOrgSystemActive = $isSettingsActive && in_array($currSettingsModule, ['organization', 'general', 'system']);
-                @endphp
-                <div>
-                    <button type="button" 
-                            @click="toggleModule('settings')" 
-                            title="Settings & System Hub"
-                            :class="{ 'justify-center': sidebarCollapsed }"
-                            class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl transition-all text-left group cursor-pointer mb-1 text-slate-300 hover:text-white hover:bg-slate-800/60">
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="settings" class="w-4 h-4 shrink-0 text-slate-400 group-hover:text-white"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="text-[11px] font-bold uppercase tracking-wider text-slate-300 group-hover:text-white">Settings</span>
-                        </div>
-                        <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 text-slate-400 group-hover:text-white" :class="openModules.settings ? 'rotate-180' : ''"></i>
-                    </button>
-                    <div x-show="openModules.settings" x-collapse x-cloak :class="sidebarCollapsed ? 'space-y-1.5 py-1' : 'space-y-1 pl-2 border-l border-white/[0.08] ml-3.5 mt-1'">
-                        @if($isSettingsAdminOrHr)
-                        <a href="{{ route('settings.index', ['module' => 'leave']) }}" 
-                            title="Leave Management"
-                            data-settings-nav="leave"
-                            style="{{ is_settings_module_enabled('leave') ? '' : 'display: none;' }}"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ $isSettingsActive && $currSettingsModule === 'leave' ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="calendar-check" class="w-3.5 h-3.5 shrink-0 text-emerald-400"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Leave Management</span>
-                            @if($isSettingsActive && $currSettingsModule === 'leave')
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
-                        </a>
-
-                        <a href="{{ route('settings.index', ['module' => 'attendance']) }}" 
-                            title="Attendance & Shifts"
-                            data-settings-nav="attendance"
-                            style="{{ is_settings_module_enabled('attendance') ? '' : 'display: none;' }}"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ $isSettingsActive && $currSettingsModule === 'attendance' ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0 text-cyan-400"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Attendance & Shifts</span>
-                            @if($isSettingsActive && $currSettingsModule === 'attendance')
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
-                        </a>
-
-                        <a href="{{ route('settings.index', ['module' => 'payroll']) }}" 
-                            title="Payroll & Tax"
-                            data-settings-nav="payroll"
-                            style="{{ is_settings_module_enabled('payroll') ? '' : 'display: none;' }}"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ $isSettingsActive && $currSettingsModule === 'payroll' ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="banknote" class="w-3.5 h-3.5 shrink-0 text-amber-400"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Payroll & Tax</span>
-                            @if($isSettingsActive && $currSettingsModule === 'payroll')
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
-                        </a>
-
-                        <a href="{{ route('settings.index', ['module' => 'recruitment']) }}" 
-                            title="Recruitment & ATS"
-                            data-settings-nav="recruitment"
-                            style="{{ is_settings_module_enabled('recruitment') ? '' : 'display: none;' }}"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ $isSettingsActive && $currSettingsModule === 'recruitment' ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="briefcase" class="w-3.5 h-3.5 shrink-0 text-pink-400"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Recruitment & ATS</span>
-                            @if($isSettingsActive && $currSettingsModule === 'recruitment')
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
-                        </a>
-
-                        <a href="{{ route('settings.index', ['module' => 'performance']) }}" 
-                            title="Performance & Appraisal"
-                            data-settings-nav="performance"
-                            style="{{ is_settings_module_enabled('performance') ? '' : 'display: none;' }}"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ $isSettingsActive && $currSettingsModule === 'performance' ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="award" class="w-3.5 h-3.5 shrink-0 text-orange-400"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Performance & Appraisal</span>
-                            @if($isSettingsActive && $currSettingsModule === 'performance')
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
-                        </a>
-                        @endif
-
-                        <a href="{{ route('settings.index', ['module' => 'profile']) }}" 
-                            title="My Account & Security"
-                            data-settings-nav="profile"
-                            style="{{ is_settings_module_enabled('profile') ? '' : 'display: none;' }}"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ $isSettingsActive && $currSettingsModule === 'profile' ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="user-cog" class="w-3.5 h-3.5 shrink-0 text-rose-400"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">My Account & Security</span>
-                            @if($isSettingsActive && $currSettingsModule === 'profile')
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
-                        </a>
-
-                        @if($isSettingsAdminOrHr)
-                        <a href="{{ route('settings.index', ['module' => 'organization']) }}" 
-                            title="Organization & System"
-                            data-settings-nav="organization"
-                            style="{{ is_settings_module_enabled('organization') ? '' : 'display: none;' }}"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ ($isOrgSystemActive && !request()->routeIs('settings.department.*')) ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="building-2" class="w-3.5 h-3.5 shrink-0 text-blue-400"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Organization & System</span>
-                            @if($isOrgSystemActive)
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
-                        </a>
-
-                        <a href="{{ route('settings.index', ['module' => 'roles']) }}" 
-                            title="Roles & Access Control"
-                            data-settings-nav="roles"
-                            style="{{ is_settings_module_enabled('roles') ? '' : 'display: none;' }}"
-                            :class="sidebarCollapsed ? 'w-9 h-9 mx-auto justify-center p-0 rounded-xl' : 'px-2.5 py-1.5 rounded-lg text-xs gap-2.5'"
-                            class="flex items-center font-semibold transition-all duration-200 {{ $isSettingsActive && $currSettingsModule === 'roles' ? 'bg-slate-800 text-white font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-800/60' }}">
-                            <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0 text-purple-400"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Roles & Access Control</span>
-                            @if($isSettingsActive && $currSettingsModule === 'roles')
-                                <i x-show="!sidebarCollapsed" x-cloak data-lucide="check" class="w-4 h-4 text-blue-400 ml-auto shrink-0 stroke-[3]"></i>
-                            @endif
-                        </a>
-                        @endif
-                    </div>
-                </div>
             </nav>
+        </div>
+
+        <!-- Settings Pinned at Bottom (Matches Crew PDF Pages 3–14) -->
+        @php
+            $isSettingsActive = request()->routeIs('settings.*');
+            $currSettingsModule = request()->route('module') ?? request()->query('module', ($normalizedRole === 'Employee' ? 'profile' : 'organization'));
+            $isSettingsAdminOrHr = in_array($normalizedRole, ['HR Lead', 'Super Admin']);
+            $isOrgSystemActive = $isSettingsActive && in_array($currSettingsModule, ['organization', 'general', 'system']);
+        @endphp
+        <div class="crew-sidebar-footer">
+            <div x-show="openModules.settings" x-collapse x-cloak :class="sidebarCollapsed ? 'crew-nav-sublist is-collapsed' : 'crew-nav-sublist'" style="margin-bottom:6px;">
+                @if($isSettingsAdminOrHr)
+                <a href="{{ route('settings.index', ['module' => 'leave']) }}"
+                   title="Leave Settings"
+                   data-settings-nav="leave"
+                   style="{{ is_settings_module_enabled('leave') ? '' : 'display: none;' }}"
+                   :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                   class="crew-nav-item {{ $isSettingsActive && $currSettingsModule === 'leave' ? 'is-active' : '' }}">
+                    <i data-lucide="calendar-check"></i>
+                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">Leave Management</span>
+                </a>
+                <a href="{{ route('settings.index', ['module' => 'attendance']) }}"
+                   title="Attendance & Shifts"
+                   data-settings-nav="attendance"
+                   style="{{ is_settings_module_enabled('attendance') ? '' : 'display: none;' }}"
+                   :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                   class="crew-nav-item {{ $isSettingsActive && $currSettingsModule === 'attendance' ? 'is-active' : '' }}">
+                    <i data-lucide="clock"></i>
+                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">Attendance &amp; Shifts</span>
+                </a>
+                <a href="{{ route('settings.index', ['module' => 'payroll']) }}"
+                   title="Payroll & Tax"
+                   data-settings-nav="payroll"
+                   style="{{ is_settings_module_enabled('payroll') ? '' : 'display: none;' }}"
+                   :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                   class="crew-nav-item {{ $isSettingsActive && $currSettingsModule === 'payroll' ? 'is-active' : '' }}">
+                    <i data-lucide="banknote"></i>
+                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">Payroll &amp; Tax</span>
+                </a>
+                <a href="{{ route('settings.index', ['module' => 'recruitment']) }}"
+                   title="Recruitment & ATS"
+                   data-settings-nav="recruitment"
+                   style="{{ is_settings_module_enabled('recruitment') ? '' : 'display: none;' }}"
+                   :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                   class="crew-nav-item {{ $isSettingsActive && $currSettingsModule === 'recruitment' ? 'is-active' : '' }}">
+                    <i data-lucide="briefcase"></i>
+                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">Recruitment &amp; ATS</span>
+                </a>
+                <a href="{{ route('settings.index', ['module' => 'performance']) }}"
+                   title="Performance & Appraisal"
+                   data-settings-nav="performance"
+                   style="{{ is_settings_module_enabled('performance') ? '' : 'display: none;' }}"
+                   :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                   class="crew-nav-item {{ $isSettingsActive && $currSettingsModule === 'performance' ? 'is-active' : '' }}">
+                    <i data-lucide="award"></i>
+                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">Performance &amp; Appraisal</span>
+                </a>
+                @endif
+                <a href="{{ route('settings.index', ['module' => 'profile']) }}"
+                   title="My Account & Security"
+                   data-settings-nav="profile"
+                   style="{{ is_settings_module_enabled('profile') ? '' : 'display: none;' }}"
+                   :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                   class="crew-nav-item {{ $isSettingsActive && $currSettingsModule === 'profile' ? 'is-active' : '' }}">
+                    <i data-lucide="user-cog"></i>
+                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">My Account &amp; Security</span>
+                </a>
+                @if($isSettingsAdminOrHr)
+                <a href="{{ route('settings.index', ['module' => 'organization']) }}"
+                   title="Organization & System"
+                   data-settings-nav="organization"
+                   style="{{ is_settings_module_enabled('organization') ? '' : 'display: none;' }}"
+                   :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                   class="crew-nav-item {{ ($isOrgSystemActive && !request()->routeIs('settings.department.*')) ? 'is-active' : '' }}">
+                    <i data-lucide="building-2"></i>
+                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">Organization &amp; System</span>
+                </a>
+                <a href="{{ route('settings.index', ['module' => 'roles']) }}"
+                   title="Roles & Access Control"
+                   data-settings-nav="roles"
+                   style="{{ is_settings_module_enabled('roles') ? '' : 'display: none;' }}"
+                   :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                   class="crew-nav-item {{ $isSettingsActive && $currSettingsModule === 'roles' ? 'is-active' : '' }}">
+                    <i data-lucide="shield-check"></i>
+                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">Roles &amp; Access Control</span>
+                </a>
+                @endif
+            </div>
+
+            <button type="button"
+                    @click="toggleModule('settings')"
+                    title="Settings"
+                    :class="{ 'is-centered': sidebarCollapsed, 'is-collapsed-active': sidebarCollapsed && {{ $isSettingsActive ? 'true' : 'false' }} }"
+                    class="crew-nav-group-header {{ $isSettingsActive ? 'has-active' : '' }}">
+                <span class="flex items-center gap-2.5 min-w-0">
+                    <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">Settings</span>
+                </span>
+                <i x-show="!sidebarCollapsed" x-cloak data-lucide="chevron-up" class="crew-nav-chevron" :class="openModules.settings ? 'rotate-180' : ''"></i>
+            </button>
         </div>
     </aside>
 

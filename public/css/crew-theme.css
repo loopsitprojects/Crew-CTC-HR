@@ -1137,3 +1137,166 @@ html.dark .crew-tab-btn:hover:not(.is-active) {
 .crew-bar-primary {
     background-color: var(--crew-blue) !important;
 }
+
+/* =========================================================
+   Sidebar Navigation — Clean Crew Aesthetic (PDF Pages 3–14)
+   Explicit rules so zero unbuilt Tailwind classes break lines/colors
+   ========================================================= */
+.crew-sidebar {
+    background-color: #0A1128 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.crew-sidebar-nav {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.crew-sidebar-footer {
+    padding: 10px 12px 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    background-color: #0A1128;
+    flex-shrink: 0;
+}
+
+.crew-sidebar-footer .crew-nav-sublist {
+    max-height: 45vh;
+    overflow-y: auto;
+}
+
+.crew-nav-group-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: #94A3B8;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+    text-align: left;
+}
+
+.crew-nav-group-header:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #FFFFFF;
+}
+
+.crew-nav-group-header.has-active {
+    color: #FFFFFF;
+}
+
+.crew-nav-group-header.is-collapsed-active {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+
+.crew-nav-group-header svg {
+    color: #8B97B0;
+    transition: color 150ms ease;
+}
+
+.crew-nav-group-header:hover svg,
+.crew-nav-group-header.has-active svg,
+.crew-nav-group-header.is-collapsed-active svg {
+    color: #FFFFFF;
+}
+
+.crew-nav-group-header.is-centered {
+    justify-content: center;
+    padding: 9px 0;
+}
+
+.crew-nav-chevron {
+    width: 14px;
+    height: 14px;
+    color: #64748B !important;
+    transition: transform 200ms ease, color 150ms ease;
+    flex-shrink: 0;
+}
+
+.crew-nav-group-header:hover .crew-nav-chevron,
+.crew-nav-group-header.has-active .crew-nav-chevron {
+    color: #CBD5E1 !important;
+}
+
+.crew-nav-sublist {
+    margin: 2px 0 8px 18px;
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.crew-nav-sublist.is-collapsed {
+    margin: 4px 0 6px;
+    padding-left: 0;
+    border-left: 0;
+    align-items: center;
+    gap: 4px;
+}
+
+.crew-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #94A3B8;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+    min-width: 0;
+}
+
+.crew-nav-item svg {
+    width: 16px;
+    height: 16px;
+    color: #7D8BA5;
+    flex-shrink: 0;
+    transition: color 150ms ease;
+}
+
+.crew-nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #FFFFFF;
+}
+
+.crew-nav-item:hover svg {
+    color: #FFFFFF;
+}
+
+.crew-nav-item.is-active {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
+}
+
+.crew-nav-item.is-active svg {
+    color: #FFFFFF;
+}
+
+.crew-nav-item.is-collapsed {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.crew-nav-sep {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.06);
+    margin: 6px 8px;
+}
