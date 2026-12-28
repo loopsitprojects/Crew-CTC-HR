@@ -154,6 +154,15 @@
 
             <!-- Clean Grouped Navigation Links (Crew Design System) -->
             <nav class="crew-sidebar-nav">
+                <!-- Executive Dashboard (Top-level item matching Crew PDF) -->
+                <a href="{{ route('dashboard') }}"
+                   title="Dashboard"
+                   :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                   class="crew-nav-item {{ request()->routeIs('home', 'dashboard') ? 'is-active' : '' }}">
+                    <i data-lucide="layout-grid"></i>
+                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">Dashboard</span>
+                </a>
+
                 <!-- Group 1: Leave Management -->
                 @if(($isModuleActive('Leave') && $canAccess('Leave')) || $canAccess('Approvals') || $canAccess('Analytics'))
                 @php $isLeaveActive = request()->routeIs('dashboard', 'leave.*', 'my-leaves.*', 'my-usage-records.*', 'attendance.*', 'approvals.index', 'analytics.index'); @endphp
@@ -171,12 +180,12 @@
                     </button>
                     <div x-show="openModules.leave" x-collapse x-cloak :class="sidebarCollapsed ? 'crew-nav-sublist is-collapsed' : 'crew-nav-sublist'">
                         @if($isModuleActive('Leave') && $canAccess('Leave'))
-                        <a href="{{ route('dashboard') }}"
-                           title="Dashboard"
+                        <a href="{{ route('leave.dashboard') }}"
+                           title="Leave Overview"
                            :class="sidebarCollapsed ? 'is-collapsed' : ''"
-                           class="crew-nav-item {{ request()->routeIs('dashboard', 'leave.dashboard') ? 'is-active' : '' }}">
-                            <i data-lucide="layout-grid"></i>
-                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Dashboard</span>
+                           class="crew-nav-item {{ request()->routeIs('leave.dashboard') ? 'is-active' : '' }}">
+                            <i data-lucide="calendar-days"></i>
+                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Leave Overview</span>
                         </a>
                         <a href="{{ route('my-usage-records.index') }}"
                            title="My Usage Records"
@@ -191,9 +200,16 @@
                         <a href="{{ route('attendance.index') }}"
                            title="Time & Attendance"
                            :class="sidebarCollapsed ? 'is-collapsed' : ''"
-                           class="crew-nav-item {{ request()->routeIs('attendance.*') ? 'is-active' : '' }}">
+                           class="crew-nav-item {{ request()->routeIs('attendance.index') ? 'is-active' : '' }}">
                             <i data-lucide="clock"></i>
                             <span x-show="!sidebarCollapsed" x-cloak class="truncate">Time &amp; Attendance</span>
+                        </a>
+                        <a href="{{ route('attendance.ops') }}"
+                           title="Shifts & Timesheets"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('attendance.ops') ? 'is-active' : '' }}">
+                            <i data-lucide="calendar-clock"></i>
+                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Shifts &amp; Timesheets</span>
                         </a>
                         @endif
 
@@ -257,6 +273,13 @@
                             <i data-lucide="briefcase"></i>
                             <span x-show="!sidebarCollapsed" x-cloak class="truncate">Designations</span>
                         </a>
+                        <a href="{{ route('clients.index') }}"
+                           title="Clients & Placements"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('clients.*') ? 'is-active' : '' }}">
+                            <i data-lucide="globe"></i>
+                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">Clients &amp; Placements</span>
+                        </a>
                     </div>
                 </div>
                 @endif
@@ -314,23 +337,56 @@
                             <i data-lucide="landmark"></i>
                             <span x-show="!sidebarCollapsed" x-cloak class="truncate">Loan Management</span>
                         </a>
+                        <a href="{{ route('payroll.ops') }}"
+                           title="Payroll Operations"
+                           :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                           class="crew-nav-item {{ request()->routeIs('payroll.ops') ? 'is-active' : '' }}">
+                            <i data-lucide="shield-check"></i>
+                            <span x-show="!sidebarCollapsed" x-cloak class="truncate">SLIPS, Returns &amp; Gratuity</span>
+                        </a>
                     </div>
                 </div>
                 @endif
 
-                <!-- Group 4: Recruitment -->
+                <!-- L&D, Assets, Recruitment & My Portal (Matches Crew PDF Pages 3–14) -->
+                @if($isModuleActive('LD') && $canAccess('LD'))
+                <a href="{{ route('ld.index') }}"
+                   title="L&D"
+                   :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                   class="crew-nav-item {{ request()->routeIs('ld.*') ? 'is-active' : '' }}">
+                    <i data-lucide="book-open"></i>
+                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">L&amp;D</span>
+                </a>
+                @endif
+
+                @if($isModuleActive('Assets') && $canAccess('Assets'))
+                <a href="{{ route('assets.index') }}"
+                   title="Assets"
+                   :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                   class="crew-nav-item {{ request()->routeIs('assets.*') ? 'is-active' : '' }}">
+                    <i data-lucide="laptop"></i>
+                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">Assets</span>
+                </a>
+                @endif
+
                 @if($isModuleActive('Recruitment') && $canAccess('Recruitment'))
                 @php $isRecruitmentActive = request()->routeIs('recruitment.*'); @endphp
-                <div>
-                    <a href="{{ route('recruitment.index') }}"
-                       title="Recruitment"
-                       :class="sidebarCollapsed ? 'is-collapsed' : ''"
-                       class="crew-nav-item {{ $isRecruitmentActive ? 'is-active' : '' }}">
-                        <i data-lucide="user-plus"></i>
-                        <span x-show="!sidebarCollapsed" x-cloak class="truncate">Recruitment</span>
-                    </a>
-                </div>
+                <a href="{{ route('recruitment.index') }}"
+                   title="Recruitment"
+                   :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                   class="crew-nav-item {{ $isRecruitmentActive ? 'is-active' : '' }}">
+                    <i data-lucide="user-plus"></i>
+                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">Recruitment</span>
+                </a>
                 @endif
+
+                <a href="{{ route('portal.index') }}"
+                   title="My Portal"
+                   :class="sidebarCollapsed ? 'is-collapsed' : ''"
+                   class="crew-nav-item {{ request()->routeIs('portal.*') ? 'is-active' : '' }}">
+                    <i data-lucide="user-circle"></i>
+                    <span x-show="!sidebarCollapsed" x-cloak class="truncate">My Portal</span>
+                </a>
 
                 <!-- Group 5: Performance -->
                 @if($isModuleActive('Performance') && $canAccess('Performance'))

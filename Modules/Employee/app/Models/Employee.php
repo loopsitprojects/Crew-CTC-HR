@@ -101,6 +101,63 @@ class Employee extends Model
         return $this->hasMany(\Modules\Payroll\Models\EmployeeAllowance::class, 'employee_id');
     }
 
+    public function entity()
+    {
+        return $this->belongsTo(\App\Models\Entity::class);
+    }
+
+    public function costCentre()
+    {
+        return $this->belongsTo(\App\Models\CostCentre::class);
+    }
+
+    public function client()
+    {
+        return $this->belongsTo(\App\Models\Client::class);
+    }
+
+    public function placements()
+    {
+        return $this->hasMany(\App\Models\Placement::class, 'employee_id');
+    }
+
+    public function activePlacements()
+    {
+        return $this->hasMany(\App\Models\Placement::class, 'employee_id')->whereIn('status', ['Active', 'Pending Client']);
+    }
+
+    public function assets()
+    {
+        return $this->hasMany(\App\Models\Asset::class, 'assigned_employee_id');
+    }
+
+    public function courseAssignments()
+    {
+        return $this->hasMany(\App\Models\CourseAssignment::class, 'employee_id');
+    }
+
+    public function certifications()
+    {
+        return $this->hasMany(\App\Models\Certification::class, 'employee_id');
+    }
+
+    public function getDisplayNameAttribute(): string
+    {
+        return $this->preferred_name ?: ($this->first_name ? trim($this->first_name . ' ' . $this->last_name) : ($this->user->name ?? 'Employee'));
+    }
+
+    public function getMaskedAccountAttribute(): ?string
+    {
+        if (!empty($this->bank_last_four)) {
+            return '•••• ' . $this->bank_last_four;
+        }
+        $raw = (string) ($this->account_number ?? '');
+        if ($raw === '') {
+            return null;
+        }
+        return '•••• ' . substr($raw, -4);
+    }
+
     // Calculated Payroll Properties
     public function getTotalBasePayAttribute(): float
     {

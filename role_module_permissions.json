@@ -7,7 +7,9 @@
         "Attendance": true,
         "Payroll": true,
         "Recruitment": true,
-        "Performance": true
+        "Performance": true,
+        "LD": true,
+        "Assets": true
     },
     "HR Lead": {
         "Employee": true,
@@ -17,7 +19,33 @@
         "Attendance": true,
         "Payroll": true,
         "Recruitment": true,
-        "Performance": true
+        "Performance": true,
+        "LD": true,
+        "Assets": true
+    },
+    "Payroll": {
+        "Employee": true,
+        "Leave": true,
+        "Approvals": false,
+        "Analytics": true,
+        "Attendance": true,
+        "Payroll": true,
+        "Recruitment": false,
+        "Performance": false,
+        "LD": false,
+        "Assets": false
+    },
+    "Director": {
+        "Employee": true,
+        "Leave": true,
+        "Approvals": true,
+        "Analytics": true,
+        "Attendance": true,
+        "Payroll": true,
+        "Recruitment": true,
+        "Performance": true,
+        "LD": true,
+        "Assets": true
     },
     "Manager": {
         "Employee": true,
@@ -27,7 +55,21 @@
         "Attendance": true,
         "Payroll": false,
         "Recruitment": false,
-        "Performance": true
+        "Performance": true,
+        "LD": true,
+        "Assets": true
+    },
+    "Client Manager": {
+        "Employee": false,
+        "Leave": false,
+        "Approvals": false,
+        "Analytics": false,
+        "Attendance": false,
+        "Payroll": false,
+        "Recruitment": false,
+        "Performance": false,
+        "LD": false,
+        "Assets": false
     },
     "Employee": {
         "Employee": false,
@@ -37,6 +79,8 @@
         "Attendance": true,
         "Payroll": true,
         "Recruitment": false,
-        "Performance": true
+        "Performance": true,
+        "LD": true,
+        "Assets": true
     }
 }

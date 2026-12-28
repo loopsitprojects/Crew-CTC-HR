@@ -1300,3 +1300,80 @@ html.dark .crew-tab-btn:hover:not(.is-active) {
     background-color: rgba(255, 255, 255, 0.06);
     margin: 6px 8px;
 }
+
+/* =========================================================
+   Reusable Crew Module UI Helpers (Zero Build Required)
+   ========================================================= */
+.crew-stack { display: flex; flex-direction: column; gap: 20px; }
+.crew-row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.crew-grid-4 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px; }
+.crew-grid-5 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 14px; }
+.crew-grid-3 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px; }
+.crew-grid-2 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px; }
+.crew-split-main { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+
+@media (min-width: 640px) {
+    .crew-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .crew-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .crew-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+    .crew-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .crew-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .crew-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .crew-split-main { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+}
+
+.crew-card-pad { padding: 20px 22px; }
+.crew-card-title { font-size: 15px; font-weight: 700; color: var(--crew-text); letter-spacing: -0.015em; margin: 0; }
+.crew-card-sub { font-size: 12px; font-weight: 500; color: var(--crew-text-muted); margin-top: 2px; }
+.crew-table-wrap { width: 100%; overflow-x: auto; }
+.crew-table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+.crew-table th { padding: 10px 12px; font-size: 11px; font-weight: 700; color: var(--crew-text-muted); border-bottom: 1px solid var(--crew-border); white-space: nowrap; background: transparent; }
+.crew-table td { padding: 11px 12px; border-bottom: 1px solid var(--crew-border); color: var(--crew-text); vertical-align: middle; }
+.crew-table tr:last-child td { border-bottom: 0; }
+.crew-pill-neutral { background: #F1F5F9; color: #475569; }
+html.dark .crew-pill-neutral { background: rgba(255,255,255,0.08); color: #CBD5E1; }
+
+.crew-list-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--crew-border); }
+.crew-list-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.crew-date-tile { width: 42px; height: 42px; border-radius: 10px; background: var(--crew-surface-subtle); border: 1px solid var(--crew-border); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; line-height: 1.05; }
+.crew-date-tile .dt-dow { font-size: 9px; font-weight: 700; text-transform: uppercase; color: var(--crew-text-muted); }
+.crew-date-tile .dt-day { font-size: 15px; font-weight: 800; color: var(--crew-text); font-variant-numeric: tabular-nums; }
+
+.crew-progress-track { width: 100%; height: 7px; border-radius: 9999px; background: var(--crew-surface-muted); overflow: hidden; }
+.crew-progress-fill { height: 100%; border-radius: 9999px; background: var(--crew-blue); }
+.crew-progress-fill.is-warn { background: #D97706; }
+.crew-progress-fill.is-danger { background: #DC2626; }
+
+.crew-form-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 640px) { .crew-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .crew-form-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .crew-form-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.crew-field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--crew-text-secondary); margin-bottom: 4px; }
+.crew-input, .crew-select, .crew-textarea {
+    width: 100%;
+    padding: 8px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--crew-border-strong);
+    background: var(--crew-surface);
+    color: var(--crew-text);
+    font-size: 12.5px;
+    font-weight: 500;
+    box-sizing: border-box;
+}
+.crew-btn-sm { padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.crew-search-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: var(--crew-surface); border: 1px solid var(--crew-border); border-radius: 12px; box-shadow: var(--crew-shadow-auth); z-index: 40; padding: 10px; max-height: 360px; overflow-y: auto; }
+.crew-search-result-link { display: flex; flex-direction: column; padding: 7px 10px; border-radius: 8px; text-decoration: none; color: var(--crew-text); font-size: 12.5px; }
+.crew-search-result-link:hover { background: var(--crew-surface-subtle); }
+.crew-chip { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 9999px; border: 1px solid var(--crew-border); background: var(--crew-surface); color: var(--crew-text-secondary); font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.crew-chip.is-active { background: #0A1128; color: #FFFFFF; border-color: #0A1128; }
+html.dark .crew-chip.is-active { background: var(--crew-blue); border-color: var(--crew-blue); }
+.crew-mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.crew-badge-dot { width: 8px; height: 8px; border-radius: 9999px; display: inline-block; }
+.crew-muted { color: var(--crew-text-muted); font-size: 11.5px; }
+.crew-step-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+.crew-step-chip { padding: 5px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; border: 1px solid var(--crew-border); color: var(--crew-text-muted); background: var(--crew-surface-subtle); }
+.crew-step-chip.is-done { background: var(--crew-success-bg); color: var(--crew-success-text); border-color: transparent; }
+.crew-step-chip.is-current { background: var(--crew-blue); color: #FFFFFF; border-color: var(--crew-blue); }

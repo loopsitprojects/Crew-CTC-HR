@@ -25,9 +25,13 @@ Route::post('/notifications/read-all', [NotificationController::class, 'markAllA
 Route::post('/notifications/clear-all', [NotificationController::class, 'clearAll'])->name('notifications.clear-all');
 Route::delete('/notifications/{id}', [NotificationController::class, 'destroy'])->name('notifications.destroy');
 
-// Homepage redirects to Leave Management Dashboard
-Route::get('/', [LeaveDashboardController::class, 'index'])->name('home');
-Route::get('/dashboard', [LeaveDashboardController::class, 'index'])->name('dashboard');
+// Crew Executive Dashboard (Global Search & Snooze)
+Route::get('/', [\App\Http\Controllers\CrewDashboardController::class, 'index'])->name('home');
+Route::get('/dashboard', [\App\Http\Controllers\CrewDashboardController::class, 'index'])->name('dashboard');
+Route::get('/dashboard/search', [\App\Http\Controllers\CrewDashboardController::class, 'search'])->name('dashboard.search');
+Route::post('/dashboard/snooze', [\App\Http\Controllers\CrewDashboardController::class, 'snooze'])->name('dashboard.snooze');
+
+// Leave Management Dashboard (preserved at /leave-management)
 Route::get('/leave-management', [LeaveDashboardController::class, 'index'])->name('leave.dashboard');
 Route::post('/leave/store', [LeaveDashboardController::class, 'storeLeaveRequest'])->name('leave.store');
 Route::post('/leave/company-holiday', [LeaveDashboardController::class, 'storeCompanyLeave'])->name('leave.company_holiday');
@@ -113,8 +117,63 @@ Route::post('/payrolls/advances/{id}/reject', [SalaryAdvanceController::class, '
 Route::post('/payrolls/advances/{id}/cancel', [SalaryAdvanceController::class, 'cancel'])->name('payroll.advances.cancel');
 Route::get('/payrolls/advances/export', [SalaryAdvanceController::class, 'export'])->name('payroll.advances.export');
 
-// Recruitment ATS
-Route::get('/recruitments', [RecruitmentController::class, 'index'])->name('recruitment.index');
+// Recruitment ATS (DB-backed pipeline)
+Route::get('/recruitments', [\App\Http\Controllers\RecruitmentHubController::class, 'index'])->name('recruitment.index');
+Route::post('/recruitments/vacancies', [\App\Http\Controllers\RecruitmentHubController::class, 'storeVacancy'])->name('recruitment.vacancies.store');
+Route::post('/recruitments/candidates', [\App\Http\Controllers\RecruitmentHubController::class, 'storeCandidate'])->name('recruitment.candidates.store');
+Route::post('/recruitments/candidates/{id}/stage', [\App\Http\Controllers\RecruitmentHubController::class, 'updateCandidateStage'])->name('recruitment.candidates.stage');
+Route::post('/recruitments/interviews', [\App\Http\Controllers\RecruitmentHubController::class, 'scheduleInterview'])->name('recruitment.interviews.store');
+
+// Clients, Placements, Cost Centres & Entities
+Route::get('/clients', [\App\Http\Controllers\ClientPlacementController::class, 'index'])->name('clients.index');
+Route::post('/clients', [\App\Http\Controllers\ClientPlacementController::class, 'storeClient'])->name('clients.store');
+Route::post('/clients/placements', [\App\Http\Controllers\ClientPlacementController::class, 'storePlacement'])->name('clients.placements.store');
+Route::post('/clients/cost-centres', [\App\Http\Controllers\ClientPlacementController::class, 'storeCostCentre'])->name('clients.cost-centres.store');
+Route::post('/clients/entities', [\App\Http\Controllers\ClientPlacementController::class, 'storeEntity'])->name('clients.entities.store');
+
+// Shifts, Timesheets & Leave Register Export
+Route::get('/attendance-ops', [\App\Http\Controllers\CrewAttendanceOpsController::class, 'index'])->name('attendance.ops');
+Route::post('/attendance-ops/shifts', [\App\Http\Controllers\CrewAttendanceOpsController::class, 'storeShiftPattern'])->name('attendance.ops.shifts.store');
+Route::post('/attendance-ops/auto-close', [\App\Http\Controllers\CrewAttendanceOpsController::class, 'autoCloseMissedClockOuts'])->name('attendance.ops.auto-close');
+Route::post('/attendance-ops/timesheets', [\App\Http\Controllers\CrewAttendanceOpsController::class, 'storeTimesheet'])->name('attendance.ops.timesheets.store');
+Route::post('/attendance-ops/timesheets/{id}/lock', [\App\Http\Controllers\CrewAttendanceOpsController::class, 'lockTimesheet'])->name('attendance.ops.timesheets.lock');
+Route::get('/attendance-ops/leave-register/export', [\App\Http\Controllers\CrewAttendanceOpsController::class, 'exportLeaveRegister'])->name('attendance.ops.leave-export');
+
+// Payroll Operations (Approval Lock, SLIPS/ABA, Statutory Returns, Gratuity, Off-Cycle)
+Route::get('/payroll-ops', [\App\Http\Controllers\CrewPayrollOpsController::class, 'index'])->name('payroll.ops');
+Route::post('/payroll-ops/{id}/approve', [\App\Http\Controllers\CrewPayrollOpsController::class, 'approveRun'])->name('payroll.ops.approve');
+Route::get('/payroll-ops/{id}/slips', [\App\Http\Controllers\CrewPayrollOpsController::class, 'exportSlipsCsv'])->name('payroll.ops.slips');
+Route::get('/payroll-ops/{id}/aba', [\App\Http\Controllers\CrewPayrollOpsController::class, 'exportAbaFile'])->name('payroll.ops.aba');
+Route::post('/payroll-ops/statutory', [\App\Http\Controllers\CrewPayrollOpsController::class, 'storeStatutoryReturn'])->name('payroll.ops.statutory.store');
+Route::post('/payroll-ops/off-cycle', [\App\Http\Controllers\CrewPayrollOpsController::class, 'storeOffCycleRun'])->name('payroll.ops.off-cycle');
+
+// Learning & Development (L&D)
+Route::get('/ld', [\App\Http\Controllers\LearningDevelopmentController::class, 'index'])->name('ld.index');
+Route::post('/ld/courses', [\App\Http\Controllers\LearningDevelopmentController::class, 'storeCourse'])->name('ld.courses.store');
+Route::post('/ld/assign', [\App\Http\Controllers\LearningDevelopmentController::class, 'assignCourse'])->name('ld.assign');
+Route::post('/ld/assignments/{id}/complete', [\App\Http\Controllers\LearningDevelopmentController::class, 'completeAssignment'])->name('ld.assignments.complete');
+Route::post('/ld/requests', [\App\Http\Controllers\LearningDevelopmentController::class, 'storeRequest'])->name('ld.requests.store');
+Route::post('/ld/requests/{id}/decide', [\App\Http\Controllers\LearningDevelopmentController::class, 'decideRequest'])->name('ld.requests.decide');
+Route::post('/ld/certifications', [\App\Http\Controllers\LearningDevelopmentController::class, 'storeCertification'])->name('ld.certifications.store');
+Route::get('/ld/export', [\App\Http\Controllers\LearningDevelopmentController::class, 'exportCsv'])->name('ld.export');
+
+// Asset Management & Software Licences
+Route::get('/assets', [\App\Http\Controllers\AssetManagementController::class, 'index'])->name('assets.index');
+Route::post('/assets', [\App\Http\Controllers\AssetManagementController::class, 'store'])->name('assets.store');
+Route::post('/assets/{id}/status', [\App\Http\Controllers\AssetManagementController::class, 'updateStatus'])->name('assets.status');
+Route::post('/assets/licences', [\App\Http\Controllers\AssetManagementController::class, 'storeLicence'])->name('assets.licences.store');
+Route::get('/assets/export', [\App\Http\Controllers\AssetManagementController::class, 'exportCsv'])->name('assets.export');
+
+// Employee Portal, Onboarding, Client Manager View, Security & Audit Log
+Route::get('/portal', [\App\Http\Controllers\EmployeePortalController::class, 'myHub'])->name('portal.index');
+Route::get('/portal/onboarding', [\App\Http\Controllers\EmployeePortalController::class, 'onboarding'])->name('portal.onboarding');
+Route::post('/portal/onboarding', [\App\Http\Controllers\EmployeePortalController::class, 'saveOnboardingStep'])->name('portal.onboarding.save');
+Route::post('/portal/change-requests', [\App\Http\Controllers\EmployeePortalController::class, 'storeChangeRequest'])->name('portal.change-requests.store');
+Route::post('/portal/change-requests/{id}/decide', [\App\Http\Controllers\EmployeePortalController::class, 'decideChangeRequest'])->name('portal.change-requests.decide');
+Route::post('/portal/letters', [\App\Http\Controllers\EmployeePortalController::class, 'storeLetterRequest'])->name('portal.letters.store');
+Route::get('/portal/client-view', [\App\Http\Controllers\EmployeePortalController::class, 'clientView'])->name('portal.client-view');
+Route::get('/portal/export-data', [\App\Http\Controllers\EmployeePortalController::class, 'exportMyData'])->name('portal.export-data');
+Route::post('/portal/mfa/toggle', [\App\Http\Controllers\EmployeePortalController::class, 'toggleMfa'])->name('portal.mfa.toggle');
 
 // Approvals & Workflow
 Route::get('/approvals', [ApprovalController::class, 'index'])->name('approvals.index');
